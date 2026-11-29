@@ -402,13 +402,13 @@ window.GG = (function(){
     sunday: 0.20, late: 0.20, overtime: 20,
     car:    { one: 60, many: 50, manyFrom: 3, max: 4 },
     edit:   { story: 20, reel: 30, reel90: 40, interview: 45, highlight: 60, pres: 70, long3: 110, long5: 160 },
-    add:    { format: 15, en: 10, cover: 5, revision: 15, scriptShort: 30, scriptLong: 50, plan: 30, raw: 40, archive: 20, logo: 25, express: 0.30, sameDay: 40 },
+    add:    { format: 15, cover: 5, revision: 15, scriptShort: 30, scriptLong: 50, plan: 30, raw: 40, archive: 20, logo: 25, express: 0.30, sameDay: 40 },
     travel: { km: 0.40, maxKm: 150 },
     lead: 5, keepDays: 30, feedbackDays: 7,
     monthly: { months: 3, discount: 0.15, maxShoots: 4, maxVideos: 14 },
     project: { maxShoots: 3, maxVideos: 15 },
     cap: { reelPerHour: 2, reelPerDay: 8, storyPerHour: 3, storyMax: 12, intPerHour: 3, intPerDay: 8, expressMax: 2, shotsPerHour: 8, presH: 2, long3H: 3, long5H: 4 },
-    pkgExtra: { reel: 30, story: 20, shoot: 60, revision: 15, en: 10, format: 15 },
+    pkgExtra: { reel: 30, story: 20, shoot: 60, revision: 15, format: 15 },
     packages: [
       { id: 'start', name: 'Start', price: 160, reels: 4,  shoots: 1, rev: 1, plan: false, covers: false, pres: 0 },
       { id: 'plus',  name: 'Plus',  price: 290, reels: 8,  shoots: 2, rev: 2, plan: true,  covers: true,  pres: 0, hi: true },
@@ -457,7 +457,7 @@ window.GG = (function(){
         [L('Γύρισμα που τελειώνει μετά τις 23:00', 'Shoot ending after 23:00'), L('Στην τιμή του γυρίσματος.', 'On the shoot price.'), pct(R.late)],
         [L('Υπέρβαση χρόνου την ημέρα του γυρίσματος', 'Overtime on the day'), L('Μόνο αν το επιτρέπει το πρόγραμμά μου. Η αναμονή ή καθυστέρηση από τη δική σας πλευρά μετράει ως χρόνος γυρίσματος. Γύρισμα πάνω από ' + R.shoot.max + ' ώρες γίνεται μόνο κατόπιν συνεννόησης.', 'Only if my schedule allows. Waiting or delays on your side count as shoot time. Shoots over ' + R.shoot.max + ' hours only by arrangement.'), e(R.overtime) + L(' / μισή ώρα', ' / half hour')]
       ]},
-      { t: L('Μοντάζ, ανά βίντεο', 'Editing, per video'), note: L('Περιλαμβάνονται: χρώμα, ήχος, μουσική χωρίς πνευματικά δικαιώματα, ελληνικοί υπότιτλοι και 1 γύρος διορθώσεων (2 για βίντεο παρουσίασης και μεγαλύτερα).', 'Included: colour, sound, copyright-free music, Greek subtitles and 1 round of edits (2 for presentation and longer videos).'), rows: [
+      { t: L('Μοντάζ, ανά βίντεο', 'Editing, per video'), note: L('Περιλαμβάνονται: χρώμα, ήχος, μουσική με άδεια χρήσης από το Uppbeat και 1 γύρος διορθώσεων (2 για βίντεο παρουσίασης και μεγαλύτερα). Δεν περιλαμβάνονται υπότιτλοι.', 'Included: colour, sound, licensed music from Uppbeat and 1 round of edits (2 for presentation and longer videos). Subtitles are not included.'), rows: [
         [L('Story', 'Story'), L('Έως 15″, κάθετο.', 'Up to 15″, vertical.'), e(R.edit.story)],
         [L('Reel', 'Reel'), L('Έως 60″, κάθετο.', 'Up to 60″, vertical.'), e(R.edit.reel)],
         [L('Reel μεγαλύτερο', 'Longer Reel'), L('61–90″, κάθετο.', '61–90″, vertical.'), e(R.edit.reel90)],
@@ -469,9 +469,8 @@ window.GG = (function(){
       ]},
       { t: L('Πρόσθετα, ανά βίντεο', 'Add-ons, per video'), rows: [
         [L('Επιπλέον μορφή', 'Extra format'), L('Π.χ. και 16:9 από κάθετο βίντεο. Ορίζεται πριν από το γύρισμα.', 'E.g. a 16:9 version of a vertical video. Agreed before the shoot.'), e(R.add.format)],
-        [L('Αγγλικοί υπότιτλοι', 'English subtitles'), L('Οι ελληνικοί περιλαμβάνονται.', 'Greek subtitles are included.'), e(R.add.en)],
         [L('Εξώφυλλο', 'Cover image'), L('Καρέ από το βίντεο με τίτλο, για το feed.', 'A frame from the video with a title, for the feed.'), e(R.add.cover)],
-        [L('Επιπλέον γύρος διορθώσεων', 'Extra round of edits'), '', e(R.add.revision)],
+        [L('Επιπλέον γύρος διορθώσεων', 'Extra round of edits'), L('Γύρος = μου στέλνετε όλες τις αλλαγές για ένα βίντεο σε ένα μήνυμα και σας στέλνω τη νέα εκδοχή. Δείτε «Όροι › Διορθώσεις».', 'A round = you send me all changes for one video in one message and I send back the new version. See “Terms › Edits”.'), e(R.add.revision)],
         [L('Σενάριο και πλάνο λήψεων', 'Script and shot list'), L('Για βίντεο έως 90″ / για μεγαλύτερα.', 'For videos up to 90″ / for longer ones.'), e(R.add.scriptShort) + ' / ' + e(R.add.scriptLong)],
         [L('Γρήγορη παράδοση σε ' + R.delivery.express + ' εργάσιμες', 'Fast delivery in ' + R.delivery.express + ' working days'), L('Στο κόστος μοντάζ. Έως ' + R.cap.expressMax + ' βίντεο, έως 90″ το καθένα, αν το επιτρέπει το πρόγραμμά μου.', 'On the editing cost. Up to ' + R.cap.expressMax + ' videos, up to 90″ each, if my schedule allows.'), pct(R.add.express)]
       ]},
@@ -493,6 +492,7 @@ window.GG = (function(){
       ]},
       { t: L('Δεν περιλαμβάνονται', 'Not included'), rows: [
         [L('Φωτογραφίες', 'Photos'), '', L('Δεν προσφέρονται', 'Not offered')],
+        [L('Υπότιτλοι', 'Subtitles'), L('Μπορούν να μπουν κείμενα στην οθόνη, όχι υπότιτλοι σε όλη την ομιλία.', 'On-screen text is fine, but not subtitles for all speech.'), L('Δεν προσφέρονται', 'Not offered')],
                 [L('Ζωντανή μετάδοση', 'Live streaming'), '', L('Δεν προσφέρεται', 'Not offered')],
         [L('Ανάρτηση, διαχείριση λογαριασμών, διαφημίσεις', 'Posting, account management, ads'), '', L('Δεν προσφέρονται', 'Not offered')],
         [L('Ηθοποιοί, μοντέλα, μακιγιάζ, σκηνικά', 'Actors, models, makeup, sets'), L('Αν χρειάζονται, τα φροντίζετε εσείς.', 'If needed, you arrange them.'), L('Από εσάς', 'Your side')],
@@ -610,8 +610,8 @@ window.GGE = function (ctx) {
     mode: 'project', pkg: 'plus',
     shoots: [{ k: 'site', h: 1, cars: 1, loc: 1, sun: false, late: false }],
     v: { story: 0, reel: 1, reel90: 0, interview: 0, highlight: 0, pres: 0, long3: 0, long5: 0 },
-    a: { format: 0, en: 0, cover: 0, rev: 0, scriptS: 0, scriptL: 0, raw: 0, plan: false, archive: false, logo: false, express: false },
-    pk: { reel: 0, story: 0, shoot: 0, rev: 0, en: 0, format: 0 },
+    a: { format: 0, cover: 0, rev: 0, scriptS: 0, scriptL: 0, raw: 0, plan: false, archive: false, logo: false, express: false },
+    pk: { reel: 0, story: 0, shoot: 0, rev: 0, format: 0 },
     out: false, km: 20, ch: [], ask: [],
     sl: { pick: {}, own: [], style: -1, avoid: '' }
   });
@@ -640,7 +640,7 @@ window.GGE = function (ctx) {
     const nonStory = total - v.story;
     const shortN = v.story + v.reel + v.reel90 + v.interview + v.highlight + cars;
     const longN = v.pres + v.long3 + v.long5;
-    const a = { format: nonStory - v.pres, en: nonStory, cover: nonStory, rev: Math.min(2 * nonStory, 20), scriptS: shortN - v.story, scriptL: longN, raw: sh.length };
+    const a = { format: nonStory - v.pres, cover: nonStory, rev: Math.min(2 * nonStory, 20), scriptS: shortN - v.story, scriptL: longN, raw: sh.length };
     return { H, nF, events, maxH, cars, total, nonStory, shortN, longN, m, a, lim,
       express: total > 0 && total <= C.expressMax && longN === 0 };
   }
@@ -653,7 +653,7 @@ window.GGE = function (ctx) {
       m: { shoot: R.monthly.maxShoots - p.shoots,
            reel: Math.max(0, Math.min(R.cap.reelPerHour * H - p.reels - R.cap.presH * p.pres, s.pk.reel + room)),
            story: Math.max(0, Math.min(R.cap.storyPerHour * H, s.pk.story + room)),
-           rev: Math.min(2 * (total - s.pk.story), 20), en: total - s.pk.story, format: total - s.pk.story - p.pres } };
+           rev: Math.min(2 * (total - s.pk.story), 20), format: total - s.pk.story - p.pres } };
   }
   function settle(){
     const s = S(); const clamped = [];
@@ -684,7 +684,6 @@ window.GGE = function (ctx) {
       if (s.pk.reel) add('m', s.pk.reel + L(' επιπλέον Reel', ' extra Reel'), s.pk.reel * X.reel);
       if (s.pk.story) add('m', s.pk.story + ' Story', s.pk.story * X.story);
       if (s.pk.rev) add('m', s.pk.rev + L(' επιπλέον γύροι διορθώσεων', ' extra rounds of edits'), s.pk.rev * X.revision);
-      if (s.pk.en) add('m', L('Αγγλικοί υπότιτλοι σε ', 'English subtitles on ') + s.pk.en + L(' βίντεο', ' videos'), s.pk.en * X.en);
       if (s.pk.format) add('m', L('Επιπλέον μορφή σε ', 'Extra format on ') + s.pk.format + L(' βίντεο', ' videos'), s.pk.format * X.format);
       if (s.a.raw) add('m', L('Αρχεία χωρίς μοντάζ, ', 'Unedited files, ') + s.a.raw + L(' γυρ.', ' shoots'), s.a.raw * R.add.raw);
       if (trip) { travel = trip * c.shoots; add('m', L('Μετακίνηση ', 'Travel ') + c.shoots + ' × ' + (s.km * 2) + L(' χλμ', ' km'), travel); }
@@ -711,7 +710,6 @@ window.GGE = function (ctx) {
     if (c.cars) add('v', c.cars + ' × ' + L('βίντεο αυτοκινήτου', 'car video'), 0);
     const A = s.a, ad = R.add;
     if (A.format) add('a', L('Επιπλέον μορφή σε ', 'Extra format on ') + A.format + L(' βίντεο', ' videos'), A.format * ad.format);
-    if (A.en) add('a', L('Αγγλικοί υπότιτλοι σε ', 'English subtitles on ') + A.en + L(' βίντεο', ' videos'), A.en * ad.en);
     if (A.cover) add('a', A.cover + L(' εξώφυλλα', ' cover images'), A.cover * ad.cover);
     if (A.rev) add('a', A.rev + L(' επιπλέον γύροι διορθώσεων', ' extra rounds of edits'), A.rev * ad.revision);
     if (A.scriptS) add('a', L('Σενάριο για ', 'Script for ') + A.scriptS + L(' βίντεο έως 90″', ' videos up to 90″'), A.scriptS * ad.scriptShort);
@@ -746,7 +744,7 @@ window.GGE = function (ctx) {
     const v = s.v, c = cap();
     if (v.story || v.reel90 || v.interview || v.highlight || v.long3 || v.long5 || c.cars) return null;
     if (s.shoots.some(x => x.k !== 'site' || x.h > 2 || x.loc > 1 || x.sun || x.late)) return null;
-    if (s.a.format || s.a.en || s.a.rev || s.a.scriptS || s.a.scriptL || s.a.logo || s.a.express || s.a.raw || s.a.archive) return null;
+    if (s.a.format || s.a.rev || s.a.scriptS || s.a.scriptL || s.a.logo || s.a.express || s.a.raw || s.a.archive) return null;
     const q = quote();
     return R.packages.find(p => p.reels >= v.reel && p.pres >= v.pres && p.shoots >= s.shoots.length && (!s.a.plan || p.plan) && (!s.a.cover || p.covers) && p.price < q.net) || null;
   }
@@ -809,6 +807,9 @@ window.GGE = function (ctx) {
     'Η τιμή εδώ είναι ενδεικτική. Δεν κλείνει ημερομηνία και δεν είναι η τελική τιμή. Την τελική προσφορά τη στέλνω εγώ γραπτώς, αφού δω τη διαθεσιμότητά μου. Η ημερομηνία κλείνει και η συνεργασία ισχύει μόνο όταν υπογραφεί το συμφωνητικό και πληρωθεί η προκαταβολή ' + Math.round(R.deposit * 100) + '%.',
     'This price is an estimate. It does not book a date and it is not the final price. I send the final quote in writing once I check my availability. The date is booked and the agreement is valid only when the contract is signed and the ' + Math.round(R.deposit * 100) + '% deposit is paid.');
 
+  const REV = () => L('Ένας γύρος = μου γράφετε σε ένα μήνυμα όλες τις αλλαγές για ένα βίντεο, τις κάνω μαζί και σας στέλνω τη νέα εκδοχή. Κάθε βίντεο έχει ήδη 1 γύρο (2 τα μεγαλύτερα).', 'One round = you write all changes for one video in one message, I make them together and send the new version. Every video already has 1 round (2 for longer ones).');
+  const REVLONG = () => L('Διορθώσεις: σε έναν γύρο μπορούμε να αλλάξουμε πλάνα (από όσα γυρίστηκαν), σειρά, διάρκεια, κείμενα, μουσική και χρώμα. Κάθε επόμενος γύρος κοστίζει ' + E(R.add.revision) + '. Νέο πλάνο που δεν γυρίστηκε θέλει νέο γύρισμα και νέα ιδέα μετράει ως νέο βίντεο. Δικά μου λάθη τα διορθώνω δωρεάν.', 'Edits: in one round we can change shots (from what was filmed), order, length, text, music and colour. Each further round costs ' + E(R.add.revision) + '. A shot that was not filmed needs a new shoot, and a new idea counts as a new video. My own mistakes are fixed for free.');
+
   /* ---------- drawing the controls ---------- */
   const stepper = (key, val, min, max, shown) =>
     '<div class="stepper" data-key="' + key + '"><button type="button" data-d="-1" aria-label="−"' + (val <= min ? ' disabled' : '') + '>−</button><output>' + (shown || val) + '</output><button type="button" data-d="1" aria-label="+"' + (val >= max ? ' disabled' : '') + '>+</button></div>';
@@ -833,8 +834,7 @@ window.GGE = function (ctx) {
       line(L('Επιπλέον γύρισμα, έως 2 ώρες', 'Extra shoot, up to 2 hours'), E(Xp.shoot), L('Έως ' + R.monthly.maxShoots + ' γυρίσματα τον μήνα', 'Up to ' + R.monthly.maxShoots + ' shoots a month'), stepper('pk.shoot', S.pk.shoot, 0, c.m.shoot)) +
       line(L('Επιπλέον Reel', 'Extra Reel'), E(Xp.reel), L('Έως ', 'Up to ') + c.m.reel + L(' με ', ' with ') + hrs(c.H) + L(' γυρίσματος', ' of filming'), stepper('pk.reel', S.pk.reel, 0, c.m.reel), false, S.pk.reel >= c.m.reel) +
       line('Story', E(Xp.story), L('Έως 15″', 'Up to 15″'), stepper('pk.story', S.pk.story, 0, c.m.story)) +
-      line(L('Επιπλέον γύρος διορθώσεων', 'Extra round of edits'), E(Xp.revision), '', stepper('pk.rev', S.pk.rev, 0, c.m.rev)) +
-      line(L('Αγγλικοί υπότιτλοι', 'English subtitles'), E(Xp.en) + L(' / βίντεο', ' / video'), '', stepper('pk.en', S.pk.en, 0, c.m.en)) +
+      line(L('Επιπλέον γύρος διορθώσεων', 'Extra round of edits'), E(Xp.revision), REV(), stepper('pk.rev', S.pk.rev, 0, c.m.rev)) +
       line(L('Επιπλέον μορφή (π.χ. 16:9)', 'Extra format (e.g. 16:9)'), E(Xp.format) + L(' / βίντεο', ' / video'), '', stepper('pk.format', S.pk.format, 0, c.m.format)) +
       line(L('Αρχεία χωρίς μοντάζ', 'Unedited files'), E(R.add.raw) + L(' / γύρισμα', ' / shoot'), '', stepper('a.raw', S.a.raw, 0, c.shoots));
   }
@@ -879,9 +879,8 @@ window.GGE = function (ctx) {
     const c = cap(), A = S.a, ad = R.add, per = L(' / βίντεο', ' / video');
     let h =
       line(L('Επιπλέον μορφή', 'Extra format'), E(ad.format) + per, L('Π.χ. και 16:9 από κάθετο. Ορίζεται πριν το γύρισμα. Το βίντεο παρουσίασης την έχει ήδη.', 'E.g. a 16:9 version of a vertical video. Agreed before the shoot. The presentation video already has it.'), stepper('a.format', A.format, 0, c.a.format)) +
-      line(L('Αγγλικοί υπότιτλοι', 'English subtitles'), E(ad.en) + per, L('Οι ελληνικοί περιλαμβάνονται.', 'Greek subtitles are included.'), stepper('a.en', A.en, 0, c.a.en)) +
       line(L('Εξώφυλλο', 'Cover image'), E(ad.cover) + per, L('Καρέ με τίτλο για το feed.', 'A titled frame for the feed.'), stepper('a.cover', A.cover, 0, c.a.cover)) +
-      line(L('Επιπλέον γύρος διορθώσεων', 'Extra round of edits'), E(ad.revision), L('Πέρα από όσους περιλαμβάνονται.', 'Beyond those included.'), stepper('a.rev', A.rev, 0, c.a.rev)) +
+      line(L('Επιπλέον γύρος διορθώσεων', 'Extra round of edits'), E(ad.revision), REV(), stepper('a.rev', A.rev, 0, c.a.rev)) +
       line(L('Σενάριο, βίντεο έως 90″', 'Script, videos up to 90″'), E(ad.scriptShort) + per, L('Κείμενο και πλάνο λήψεων.', 'Script and shot list.'), stepper('a.scriptS', A.scriptS, 0, c.a.scriptS)) +
       line(L('Σενάριο, μεγαλύτερα βίντεο', 'Script, longer videos'), E(ad.scriptLong) + per, c.a.scriptL ? '' : L('Μόνο για βίντεο παρουσίασης ή μεγαλύτερα.', 'Only for presentation or longer videos.'), stepper('a.scriptL', A.scriptL, 0, c.a.scriptL), !c.a.scriptL) +
       line(L('Αρχεία χωρίς μοντάζ', 'Unedited files'), E(ad.raw) + L(' / γύρισμα', ' / shoot'), L('Επιλεγμένα πλάνα σε link.', 'Selected clips via a link.'), stepper('a.raw', A.raw, 0, c.a.raw)) +
@@ -938,7 +937,8 @@ window.GGE = function (ctx) {
     if (S.out) n.push(['', L('Τα διόδια, αν υπάρχουν, χρεώνονται όσο κοστίζουν.', 'Tolls, if any, are charged at cost.')]);
     const d = val('date');
     if (d && new Date(d + 'T12:00').getDay() === 0 && S.mode !== 'pkg' && !S.shoots[0].sun) n.push(['w', L('Η ημερομηνία σας είναι Κυριακή: ενεργοποιήστε «Κυριακή ή αργία» στο γύρισμα.', 'Your date is a Sunday: turn on “Sunday or holiday” for the shoot.')]);
-    n.push(['', L('Περιλαμβάνονται: μουσική χωρίς πνευματικά δικαιώματα, ελληνικοί υπότιτλοι, 1 γύρος διορθώσεων ανά βίντεο (2 στα μεγαλύτερα).', 'Included: copyright-free music, Greek subtitles, 1 round of edits per video (2 on longer ones).')]);
+    n.push(['', L('Περιλαμβάνονται: μουσική με άδεια από το Uppbeat και 1 γύρος διορθώσεων ανά βίντεο (2 στα μεγαλύτερα). Δεν περιλαμβάνονται υπότιτλοι.', 'Included: licensed music from Uppbeat and 1 round of edits per video (2 on longer ones). Subtitles are not included.')]);
+    n.push(['', REVLONG()]);
     return n;
   }
   const GROUPS = () => ({ s: L('Γυρίσματα', 'Shoots'), v: L('Μοντάζ', 'Editing'), a: L('Πρόσθετα', 'Add-ons'), m: L('Κάθε μήνα', 'Every month') });
@@ -1047,6 +1047,7 @@ window.GGE = function (ctx) {
        q.monthly ? L('Συμφωνητικό ελάχιστης διάρκειας ' + q.months + ' μηνών.', 'Agreement with a minimum term of ' + q.months + ' months.') : '',
        L('Περιλαμβάνονται μόνο όσα αναγράφονται. Κάθε επιπλέον βίντεο ή αλλαγή χρεώνεται με τον τιμοκατάλογο.', 'Only what is listed is included. Any extra video or change is charged from the price list.'),
        L('Drone και Reel την ίδια μέρα μόνο κατόπιν συνεννόησης.', 'Drone and same-day Reels only by arrangement.'),
+       REVLONG(),
        L('Αλλαγή ημερομηνίας έως 48 ώρες πριν, χωρίς χρέωση. Αργότερα, η προκαταβολή δεν επιστρέφεται.', 'Moving the date up to 48 hours before is free. Later than that, the deposit is not refunded.')
       ].filter(Boolean).map(x => '<li>' + x + '</li>').join('') + '</ul>' +
       '<p class="foot">' + L('Στείλτε αυτό το αρχείο ', 'Send this file ') + esc(sendTo()) + '. ' + L('Όλοι οι όροι: ', 'All terms: ') + 'gararizosgeorge.com</p>';
