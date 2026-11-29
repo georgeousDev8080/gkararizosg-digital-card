@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Το πακέτο σας · Γιώργος Γκαραρίζος</title>
-<meta name="description" content="Φτιάξτε το δικό σας πακέτο βίντεο και δείτε αμέσως τιμή, προκαταβολή και χρόνο παράδοσης.">
+<title>Τιμές βιντεογράφου στη Λάρισα · Φτιάξτε το πακέτο σας · Γιώργος Γκαραρίζος</title>
+<meta name="description" content="Φτιάξτε το δικό σας πακέτο βίντεο με βιντεογράφο στη Λάρισα και δείτε αμέσως ενδεικτική τιμή, προκαταβολή και χρόνο παράδοσης. Γιώργος Γκαραρίζος.">
 <link rel="canonical" href="https://gararizosgeorge.com/brief.html">
 <meta property="og:site_name" content="Γιώργος Γκαραρίζος">
 <meta property="og:title" content="Φτιάξτε το πακέτο σας · Γιώργος Γκαραρίζος">
@@ -42,7 +42,7 @@ window.CONTACT_EMAIL = 'gkararizosg@gmail.com';
 (function(){
   var q=new URLSearchParams(location.search),t=q.get('theme'),l=q.get('lang');
   if(t!=='dark'&&t!=='light') t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  if(l!=='el'&&l!=='en') l=(navigator.language||'el').toLowerCase().indexOf('el')===0?'el':'en';
+  if(l!=='el'&&l!=='en') l='el';
   document.documentElement.setAttribute('data-theme',t);
   document.documentElement.setAttribute('lang',l);
 })();
@@ -1149,7 +1149,7 @@ window.GGE = function (ctx) {
   const home = document.getElementById('homeLink'), themeColor = document.getElementById('themeColor');
   function sync(){
     root.setAttribute('lang', lang);
-    document.title = L('Το πακέτο σας · Γιώργος Γκαραρίζος', 'Your package · George Gkararizos');
+    document.title = L('Τιμές βιντεογράφου στη Λάρισα · Φτιάξτε το πακέτο σας · Γιώργος Γκαραρίζος', 'Videographer prices in Larissa · Build your package · George Gkararizos');
     document.getElementById('langBtn').setAttribute('aria-label', L('Switch to English', 'Αλλαγή σε Ελληνικά'));
     themeColor.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#0F1115' : '#FFFFFF');
     home.href = 'index.html?lang=' + lang + '&theme=' + root.getAttribute('data-theme') + '#pricing';

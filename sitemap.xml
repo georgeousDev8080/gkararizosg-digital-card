@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gararizosgeorge.com/</loc></url>
-  <url><loc>https://gararizosgeorge.com/brief.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://gararizosgeorge.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gararizosgeorge.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gararizosgeorge.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gararizosgeorge.com/"/>
+  </url>
+  <url>
+    <loc>https://gararizosgeorge.com/?lang=en</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gararizosgeorge.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gararizosgeorge.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gararizosgeorge.com/"/>
+  </url>
+  <url>
+    <loc>https://gararizosgeorge.com/brief.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
 </urlset>
