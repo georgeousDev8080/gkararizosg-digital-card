@@ -254,6 +254,68 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
 .terms li b{color:var(--ink);font-weight:700}
 .terms .faq-a{margin:0 0 24px;max-width:64ch;color:var(--muted);font-size:17px}
 
+/* work: reels rail + full-screen viewer */
+#work{overflow:hidden}
+.work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px}
+.work-sub{margin:18px 0 0;color:var(--muted);max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rail{--rh:clamp(380px,44vw,560px);margin-top:clamp(36px,5vw,56px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-user-select:none;user-select:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing}
+.track{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);width:max-content;padding:8px var(--g) 12px}
+.reel{flex:none;display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.reel[hidden]{display:none}
+.rl-media{position:relative;display:block;height:var(--rh);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--tint);isolation:isolate;transition:transform .6s var(--ease)}
+.reel[data-ar="w"] .rl-media{height:auto;width:min(calc(var(--rh) * 1.35),86vw);aspect-ratio:var(--ar)}
+.rl-media img,.rl-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rl-media video{opacity:0;transition:opacity .5s ease}
+.rl-media video.on{opacity:1}
+.rl-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.42),transparent 22%);pointer-events:none}
+.rl-hud{position:absolute;z-index:1;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.rl-hud .rec{display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .3s}
+.rl-hud .dot{width:8px;height:8px}
+.reel.playing .rl-hud .rec{opacity:1}
+.rl-play{position:absolute;z-index:1;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.92);color:#14161A;opacity:0;transform:scale(.85);transition:opacity .3s,transform .4s var(--ease)}
+.rl-play svg{width:26px;height:26px;margin-left:3px}
+.reel:hover .rl-media,.reel:focus-visible .rl-media{transform:translateY(-6px)}
+.reel:hover .rl-play,.reel:focus-visible .rl-play{opacity:1;transform:none}
+.rl-cap b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.rl-cap small{display:block;margin-top:2px;font-size:14px;font-weight:600;color:var(--muted)}
+.reel[data-ar="w"] .rl-cap{max-width:min(calc(var(--rh) * 1.35),86vw)}
+.reel:focus-visible{outline:none}
+.reel:focus-visible .rl-media{outline:2px solid var(--blue);outline-offset:3px}
+@media (max-width:640px){.rail{--rh:min(118vw,440px)}.work-head .chips{margin:0 calc(var(--g) * -1);padding:0 var(--g);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.work-head .chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (hover:none){.rl-play{opacity:.9;transform:scale(.8)}.reel.playing .rl-play{opacity:0}}
+
+.viewer{position:fixed;inset:0;z-index:100;background:#000;color:#fff}
+.viewer[hidden]{display:none}
+.vfeed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.vfeed::-webkit-scrollbar{display:none}
+.vslide{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden}
+.vslide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:transparent}
+.vslide .vbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transform:scale(1.1)}
+.vinfo{position:absolute;left:0;right:0;bottom:0;padding:60px max(20px,env(safe-area-inset-left)) calc(26px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.6),transparent);pointer-events:none}
+.vinfo b{display:block;font-size:clamp(18px,2.2vw,24px);font-weight:800;letter-spacing:-.02em}
+.vinfo small{display:block;margin-top:4px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
+.vbar i{display:block;height:100%;width:0;background:var(--rec)}
+.vpaused::after{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%2314161A'/%3E%3C/svg%3E") center/30px no-repeat;pointer-events:none}
+.vtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 12px 20px;background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent);pointer-events:none}
+.vtop>*{pointer-events:auto}
+.vcount{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.vbtns{display:flex;gap:6px}
+.vbtn{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background-color .2s}
+.vbtn:hover{background:rgba(255,255,255,.26)}
+.vbtn svg{width:22px;height:22px}
+#vmute .off,#vmute.muted .on{display:none}
+#vmute.muted .off{display:block}
+.vnav{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.vnav .vbtn[disabled]{opacity:.3;cursor:default}
+@media (hover:none),(max-width:640px){.vnav{display:none}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .in,.rv{opacity:1;transform:none}
@@ -268,6 +330,7 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
     <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span><span data-i="brand">Γ.<span class="full"> Γκαραρίζος</span></span></a>
     <div class="navr">
       <ul>
+        <li><a href="#work"><span class="l-el">Δουλειές</span><span class="l-en">Work</span></a></li>
         <li><a href="#fields" data-i="navFields">Υπηρεσίες</a></li>
         <li><a href="#pricing"><span class="l-el">Τιμές</span><span class="l-en">Pricing</span></a></li>
         <li><a href="#terms"><span class="l-el">Όροι</span><span class="l-en">Terms</span></a></li>
@@ -321,6 +384,63 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
 </header>
 
 <main>
+<section id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div class="rv">
+        <h2><span class="l-el">Δουλειές</span><span class="l-en">Work</span></h2>
+        <p class="work-sub"><span class="l-el">Πρόσφατα βίντεο σε κάθε format. Πατήστε ένα για να το δείτε ολόκληρο, με ήχο.</span><span class="l-en">Recent videos in every format. Tap one to watch it in full, with sound.</span></p>
+      </div>
+      <div class="chips" role="group" aria-label="Φίλτρο"><button class="chip" type="button" data-f="all" aria-pressed="true"><span class="l-el">Όλα</span><span class="l-en">All</span></button><button class="chip" type="button" data-f="beauty" aria-pressed="false">Beauty</button><button class="chip" type="button" data-f="food" aria-pressed="false"><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span></button><button class="chip" type="button" data-f="cars" aria-pressed="false"><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span></button><button class="chip" type="button" data-f="cine" aria-pressed="false">Cinematic</button></div>
+    </div>
+  </div>
+  <div class="rail" id="rail"><div class="track" id="track">
+<button class="reel" type="button" data-k="pennyt" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="0:30" data-snd="shutter">
+<span class="rl-media"><img src="work/pennyt.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/pennyt_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b>Makeup transition</b><small>Beauty · 0:30</small></span></button>
+<button class="reel" type="button" data-k="audiloop" data-cat="cars" data-ar="v" data-ratio="9:16" data-dur="0:12" data-snd="shutter">
+<span class="rl-media"><img src="work/audiloop.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/audiloop_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b>Audi A6 · Golden hour</b><small><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span> · 0:12</small></span></button>
+<button class="reel" type="button" data-k="stoa" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="0:49" data-snd="shutter">
+<span class="rl-media"><img src="work/stoa.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/stoa_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b>STOĀ · Brunch</b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 0:49</small></span></button>
+<button class="reel" type="button" data-k="spilia" data-cat="cine" data-ar="w" data-ratio="2.39:1" data-dur="0:46" data-snd="shutter">
+<span class="rl-media" style="--ar:2.39"><img src="work/spilia.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/spilia_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>2.39:1</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Σπηλιά · Χειμώνας</span><span class="l-en">Spilia · Winter</span></b><small>Cinematic · 0:46</small></span></button>
+<button class="reel" type="button" data-k="lena" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="1:00" data-snd="shutter">
+<span class="rl-media"><img src="work/lena.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/lena_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b>Glam makeup</b><small>Beauty · 1:00</small></span></button>
+<button class="reel" type="button" data-k="petit" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="2:27" data-snd="shutter">
+<span class="rl-media"><img src="work/petit.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/petit_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Petit Amour · Χριστούγεννα</span><span class="l-en">Petit Amour · Christmas</span></b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 2:27</small></span></button>
+<button class="reel" type="button" data-k="audifilm" data-cat="cars" data-ar="w" data-ratio="2.39:1" data-dur="0:10" data-snd="shutter">
+<span class="rl-media" style="--ar:2.39"><img src="work/audifilm.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/audifilm_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>2.39:1</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Audi · Νυχτερινό φιλμ</span><span class="l-en">Audi · Night film</span></b><small><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span> · 0:10</small></span></button>
+<button class="reel" type="button" data-k="skin" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="0:10" data-snd="shutter">
+<span class="rl-media"><img src="work/skin.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/skin_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b>Skin close-up</b><small>Beauty · 0:10</small></span></button>
+<button class="reel" type="button" data-k="penny" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="1:06" data-snd="shutter">
+<span class="rl-media"><img src="work/penny.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/penny_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Makeup από την αρχή ως το τέλος</span><span class="l-en">Makeup, start to finish</span></b><small>Beauty · 1:06</small></span></button>
+  </div></div>
+</section>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Video" hidden>
+  <div class="vfeed" id="vfeed"></div>
+  <div class="vtop"><span class="vcount" id="vcount"></span><span class="vbtns">
+    <button class="vbtn" type="button" id="vmute" aria-label="Ήχος"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg></button>
+    <button class="vbtn" type="button" id="vclose" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </span></div>
+  <div class="vnav"><button class="vbtn" type="button" id="vprev" aria-label="Προηγούμενο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button class="vbtn" type="button" id="vnext" aria-label="Επόμενο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div>
 <section id="fields">
   <div class="wrap split">
     <div class="sticky">
@@ -996,6 +1116,184 @@ window.GG = (function(){
 
   document.getElementById('yr').textContent = new Date().getFullYear();
   applyLang();
+})();
+</script>
+<script>
+/* Work: reels rail with gentle drift, previews that play only when on screen, and a full-screen viewer you swipe like Reels. */
+(function(){
+  const rail = document.getElementById('rail'), track = document.getElementById('track');
+  if (!rail) return;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const save = navigator.connection && navigator.connection.saveData;
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const auto = !RM && !save;
+  const originals = [...track.querySelectorAll('.reel')];
+  const isEn = () => document.documentElement.lang === 'en';
+
+  /* previews play only while visible */
+  const pio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector('video'), card = e.target;
+    if (e.isIntersecting && auto){
+      if (!v.src) v.src = v.dataset.src;
+      const p = v.play(); if (p) p.then(() => { v.classList.add('on'); card.classList.add('playing'); }).catch(() => {});
+    } else if (v.src){ v.pause(); card.classList.remove('playing'); }
+  }), {root: null, rootMargin: '0px 120px', threshold: 0.35});
+  const watch = el => pio.observe(el);
+  originals.forEach(watch);
+
+  /* clones make the drift loop seamlessly */
+  let clones = [], setW = 0;
+  function rebuild(){
+    clones.forEach(c => { pio.unobserve(c); c.remove(); }); clones = [];
+    const vis = originals.filter(c => !c.hidden);
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    setW = vis.reduce((w, c) => w + c.offsetWidth + gap, 0);
+    if (!(FINE && !RM) || setW < rail.clientWidth + 200) { setW = 0; return; }
+    vis.forEach(c => {
+      const k = c.cloneNode(true); k.classList.add('clone'); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; k.classList.remove('playing');
+      const v = k.querySelector('video'); v.removeAttribute('src'); v.classList.remove('on');
+      track.appendChild(k); clones.push(k); watch(k);
+    });
+  }
+
+  /* drift */
+  let pos = 0, last = 0, hover = false, inView = false, dragging = false, lastSet = -1;
+  const SPEED = 34; /* px per second */
+  rail.addEventListener('mouseenter', () => hover = true);
+  rail.addEventListener('mouseleave', () => hover = false);
+  new IntersectionObserver(es => inView = es[0].isIntersecting).observe(rail);
+  function frame(t){
+    const dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
+    if (setW){
+      if (lastSet >= 0 && Math.abs(rail.scrollLeft - lastSet) > 2) pos = rail.scrollLeft;
+      const still = hover || dragging || !inView || document.hidden || viewerOpen || rail.contains(document.activeElement);
+      if (!still) pos += SPEED * dt;
+      if (pos >= setW) pos -= setW;
+      if (pos < 0) pos += setW;
+      if (Math.abs(rail.scrollLeft - pos) > .5){ rail.scrollLeft = pos; }
+      lastSet = rail.scrollLeft;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* drag to scroll with a mouse */
+  let sx = 0, sl = 0, moved = false;
+  rail.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragging = true; moved = false; sx = e.clientX; sl = rail.scrollLeft;
+  });
+  addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 5){ moved = true; rail.classList.add('drag'); }
+    if (moved){ rail.scrollLeft = sl - dx; pos = rail.scrollLeft; lastSet = pos; }
+  });
+  addEventListener('pointerup', () => { dragging = false; rail.classList.remove('drag'); });
+  rail.addEventListener('click', e => { if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  rail.addEventListener('dragstart', e => e.preventDefault());
+
+  /* filters */
+  const chips = [...document.querySelectorAll('#work .chip')];
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === ch)));
+    const f = ch.dataset.f;
+    originals.forEach(c => c.hidden = !(f === 'all' || c.dataset.cat === f));
+    pos = 0; rail.scrollLeft = 0; lastSet = 0; rebuild();
+  }));
+
+  /* viewer */
+  const viewer = document.getElementById('viewer'), feed = document.getElementById('vfeed');
+  const vcount = document.getElementById('vcount'), vmute = document.getElementById('vmute');
+  const vprev = document.getElementById('vprev'), vnext = document.getElementById('vnext');
+  let viewerOpen = false, list = [], idx = 0, muted = false, opener = null, pushed = false, vio = null;
+
+  function slide(c){
+    const k = c.dataset.k, s = document.createElement('div');
+    s.className = 'vslide'; s.dataset.k = k;
+    const bg = document.createElement('div'); bg.className = 'vbg'; bg.style.backgroundImage = 'url(work/' + k + '.jpg)';
+    const v = document.createElement('video');
+    v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = 'work/' + k + '.jpg'; v.dataset.src = 'work/' + k + '.mp4'; v.loop = true;
+    const cap = c.querySelector('.rl-cap');
+    const info = document.createElement('div'); info.className = 'vinfo'; info.innerHTML = cap.innerHTML;
+    const bar = document.createElement('div'); bar.className = 'vbar'; bar.innerHTML = '<i></i>';
+    v.addEventListener('timeupdate', () => { if (v.duration) bar.firstChild.style.width = (v.currentTime / v.duration * 100) + '%'; });
+    v.addEventListener('click', () => { if (v.paused){ v.play().catch(() => {}); s.classList.remove('vpaused'); } else { v.pause(); s.classList.add('vpaused'); } });
+    s.append(bg, v, info, bar);
+    return s;
+  }
+  function load(i){ const s = feed.children[i]; if (!s) return; const v = s.querySelector('video'); if (!v.src){ v.src = v.dataset.src; v.preload = 'auto'; } }
+  function activate(i){
+    idx = i;
+    [...feed.children].forEach((s, j) => {
+      const v = s.querySelector('video');
+      if (j === i){
+        load(j); v.muted = muted; s.classList.remove('vpaused');
+        const p = v.play();
+        if (p) p.catch(() => { muted = true; v.muted = true; vmute.classList.add('muted'); v.play().catch(() => s.classList.add('vpaused')); });
+      } else if (v.src){ v.pause(); if (Math.abs(j - i) > 1){ v.removeAttribute('src'); v.load(); } }
+    });
+    load(i + 1);
+    vcount.textContent = (i + 1) + ' / ' + list.length;
+    vprev.disabled = i === 0; vnext.disabled = i === list.length - 1;
+  }
+  function go(i){ i = Math.max(0, Math.min(list.length - 1, i)); feed.children[i].scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
+  function open(card){
+    const k = card.dataset.k;
+    list = originals.filter(c => !c.hidden);
+    let start = list.findIndex(c => c.dataset.k === k); if (start < 0){ list = originals.slice(); start = list.findIndex(c => c.dataset.k === k); }
+    feed.innerHTML = ''; list.forEach(c => feed.appendChild(slide(c)));
+    opener = card.classList.contains('clone') ? originals.find(c => c.dataset.k === k) : card;
+    viewer.hidden = false; viewerOpen = true; muted = false; vmute.classList.remove('muted');
+    document.documentElement.style.overflow = 'hidden';
+    track.querySelectorAll('video').forEach(v => v.pause());
+    vmute.setAttribute('aria-label', isEn() ? 'Sound' : 'Ήχος');
+    document.getElementById('vclose').setAttribute('aria-label', isEn() ? 'Close' : 'Κλείσιμο');
+    vprev.setAttribute('aria-label', isEn() ? 'Previous' : 'Προηγούμενο');
+    vnext.setAttribute('aria-label', isEn() ? 'Next' : 'Επόμενο');
+    feed.scrollTop = start * feed.clientHeight;
+    vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate([...feed.children].indexOf(e.target)); }), {root: feed, threshold: 0.6});
+    [...feed.children].forEach(s => vio.observe(s));
+    activate(start);
+    history.pushState({reel: k}, ''); pushed = true;
+    document.getElementById('vclose').focus({preventScroll: true});
+  }
+  function close(fromPop){
+    if (!viewerOpen) return;
+    viewerOpen = false; vio && vio.disconnect();
+    feed.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    feed.innerHTML = ''; viewer.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (pushed && !fromPop){ pushed = false; history.back(); } pushed = false;
+    if (opener) opener.focus({preventScroll: true});
+    originals.forEach(c => { if (c.classList.contains('playing')) c.querySelector('video').play().catch(() => {}); });
+  }
+  track.addEventListener('click', e => { const c = e.target.closest('.reel'); if (c) open(c); });
+  document.getElementById('vclose').addEventListener('click', () => close(false));
+  addEventListener('popstate', () => close(true));
+  vmute.addEventListener('click', () => {
+    muted = !muted; vmute.classList.toggle('muted', muted);
+    const v = feed.children[idx] && feed.children[idx].querySelector('video'); if (v){ v.muted = muted; if (v.paused) v.play().catch(() => {}); }
+  });
+  vprev.addEventListener('click', () => go(idx - 1));
+  vnext.addEventListener('click', () => go(idx + 1));
+  addEventListener('keydown', e => {
+    if (!viewerOpen) return;
+    if (e.key === 'Escape'){ e.preventDefault(); close(false); }
+    else if (e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); go(idx + 1); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); go(idx - 1); }
+    else if (e.key === 'm' || e.key === 'M'){ vmute.click(); }
+    else if (e.key === ' ' && e.target === document.body){ e.preventDefault(); const v = feed.children[idx].querySelector('video'); v.click(); }
+    else if (e.key === 'Tab'){ /* keep focus inside the viewer */
+      const f = [...viewer.querySelectorAll('button:not([disabled])')].filter(b => b.offsetParent);
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+    }
+  });
+
+  addEventListener('load', () => { rebuild(); requestAnimationFrame(frame); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(rebuild, 200); });
 })();
 </script>
 </body>
