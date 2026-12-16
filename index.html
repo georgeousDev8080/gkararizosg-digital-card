@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-e7+RI9hsKch/h8r4gSnI+Rt+/Yzx+JfksKMYnXHHYaA=' 'sha256-mRYF/pMXuoY7Adx23RRv0Iz0F2aDG8cVVK++Ad3Hwug=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-auilP0BPVi5D/WlUNeQF5tclP1EikY5z7VPaeNGAzMA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-UPjcE8hRau94zT+p+8CCGuAzQjddU36h6QOjfmO7dtY=' 'sha256-4Yytc+rVPomqSSYtrWVdr72SsNvEVQDxgZ4ftpEuwPM=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-3LYQo9zAMQOjccppvzlss/7FngLVIRfsyzrtiBDXivc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα | Videographer Larissa</title>
@@ -714,9 +714,8 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
 .sr-body{position:absolute;z-index:3;left:0;right:0;bottom:calc(4.6% + clamp(28px,5vw,64px));pointer-events:none}
 .sr-body a,.sr-body button{pointer-events:auto}
 .sr-k{margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C9AE7E}
-.sr-body h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,10.4vw,176px);line-height:.92;letter-spacing:-.035em;color:#F7F4EE}
-.sr-body h1 span{display:block;overflow:hidden;padding-bottom:.06em}
-.sr-body h1 span:last-child{padding-left:.9em}
+.sr-body h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,10.4vw,176px);line-height:1;letter-spacing:-.035em;color:#F7F4EE}
+.sr-body h1 span{display:block;overflow:visible;padding:0}
 .sr-role{margin:clamp(20px,2.4vw,30px) 0 0;max-width:44ch;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:rgba(242,237,227,.74)}
 .sr-role b{color:#F7F4EE;font-weight:600}
 .sr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,2.8vw,34px)}
@@ -739,7 +738,6 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
   .sr-hero{min-height:520px}
   .sr-wall{grid-template-columns:1fr}.sr-col:nth-child(2){display:none}
   .sr-body h1{font-size:clamp(50px,15.5vw,84px)}
-  .sr-body h1 span:last-child{padding-left:0}
   .sr-down{display:none}
   .sr-cta .btn{flex:1 1 auto;justify-content:center}
   .sr-shade{background:linear-gradient(to top,rgba(11,10,8,.92) 0%,rgba(11,10,8,.6) 42%,rgba(11,10,8,.1) 70%,rgba(11,10,8,.4) 100%)}
@@ -1655,32 +1653,74 @@ window.GG = (function(){
     });
   });
 
-  /* ---------- sound: soft, short, only on your actions ---------- */
-  let ctx = null, soundOn = true;
+  /* ---------- sound: small, soft, tactile. Synthesised on the fly, nothing to download. ---------- */
+  let ctx = null, bus = null, noise = null, soundOn = true, unlocked = false;
+  try { soundOn = localStorage.getItem('gg-sound') !== 'off'; } catch(e){}
   const soundBtn = document.getElementById('soundBtn');
   soundBtn.setAttribute('aria-pressed', String(soundOn));
-  function tone(freq, start, dur, vol, type){
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, ctx.currentTime + start);
-    g.gain.setValueAtTime(0, ctx.currentTime + start);
-    g.gain.linearRampToValueAtTime(vol, ctx.currentTime + start + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + dur);
-    o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + start); o.stop(ctx.currentTime + start + dur + 0.02);
+  function boot(){
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -24; comp.ratio.value = 4;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000;
+    bus = ctx.createGain(); bus.gain.value = .9;
+    bus.connect(lp).connect(comp).connect(ctx.destination);
+    noise = ctx.createBuffer(1, ctx.sampleRate * .6, ctx.sampleRate);
+    const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
+  const T0 = () => ctx.currentTime;
+  function env(g, t, a, peak, dur){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+  function tone(freq, start, dur, vol, type, glide){
+    const t = T0() + start, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+    env(g, t, .006, vol, dur); o.connect(g).connect(bus); o.start(t); o.stop(t + dur + .03);
+  }
+  function hiss(start, dur, vol, type, f1, f2, q){
+    const t = T0() + start, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noise; f.type = type || 'bandpass'; f.Q.value = q || 1.2; f.frequency.setValueAtTime(f1, t); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    env(g, t, Math.min(.02, dur / 3), vol, dur); src.connect(f).connect(g).connect(bus); src.start(t); src.stop(t + dur + .03);
+  }
+  const SND = {
+    tap:     () => { hiss(0, .035, .05, 'bandpass', 2600, 0, 2.5); tone(1250, 0, .05, .022, 'sine', 900); },
+    tick:    () => { hiss(0, .018, .02, 'highpass', 5200); },
+    switch:  () => { tone(392, 0, .09, .03, 'sine'); tone(587, .07, .14, .026, 'sine'); hiss(0, .03, .03, 'bandpass', 3000, 0, 3); },
+    copy:    () => { tone(784, 0, .12, .028); tone(1175, .09, .22, .024); },
+    shutter: () => { hiss(0, .02, .07, 'bandpass', 3800, 0, 3); hiss(.05, .03, .05, 'bandpass', 2400, 0, 3); },
+    cut:     () => { hiss(0, .022, .05, 'bandpass', 3400, 0, 4); tone(140, 0, .09, .04, 'sine', 70); },
+    mark:    () => { tone(660, 0, .16, .018, 'sine'); tone(990, .05, .2, .012, 'sine'); },
+    open:    () => { hiss(0, .32, .045, 'bandpass', 500, 3800, .8); tone(220, .04, .3, .016, 'sine', 330); },
+    close:   () => { hiss(0, .26, .04, 'bandpass', 3200, 450, .8); },
+    like:    () => { tone(520, 0, .12, .04, 'sine', 1040); tone(1560, .06, .1, .012, 'sine'); },
+    clap:    () => { hiss(0, .07, .16, 'bandpass', 1800, 900, .7); tone(95, 0, .12, .06, 'sine', 55); hiss(.004, .16, .03, 'lowpass', 1200); },
+    power:   () => { tone(55, 0, .9, .028, 'sine', 62); hiss(0, .5, .02, 'bandpass', 9000, 4000, 1); tone(15700, .02, .5, .004, 'sine'); }
+  };
+  /* sounds that answer a click play straight away; sounds that come from the page itself (a cut, a section)
+     play only after the visitor has touched the page once, so nothing ever plays out of nowhere */
   function play(kind, force){
-    if (!soundOn && !force) return;
-    try{
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') ctx.resume();
-      if (kind === 'tap')    { tone(880, 0, .06, .035); }
-      if (kind === 'switch') { tone(520, 0, .07, .03); tone(780, .06, .09, .03); }
-      if (kind === 'copy')   { tone(660, 0, .1, .03); tone(990, .08, .16, .028); }
-      if (kind === 'shutter'){ tone(1400, 0, .025, .03, 'triangle'); tone(900, .045, .03, .025, 'triangle'); }
-    }catch(e){}
+    if ((!soundOn && !force) || !SND[kind]) return;
+    try { boot(); if (ctx.state === 'suspended') ctx.resume(); SND[kind](); } catch(e){}
   }
+  const lastAmb = {};
+  window.ggSnd = (kind) => {
+    if (!soundOn || !unlocked || !ctx || ctx.state !== 'running') return;
+    const n = performance.now(); if (n - (lastAmb[kind] || 0) < 70) return; lastAmb[kind] = n;
+    try { SND[kind] && SND[kind](); } catch(e){}
+  };
+  window.ggTap = play;
+  const unlock = () => { unlocked = true; if (!soundOn) return; try { boot(); if (ctx.state === 'suspended') ctx.resume(); } catch(e){} };
+  addEventListener('pointerdown', unlock, {capture: true, passive: true}); addEventListener('keydown', unlock, {capture: true});
   document.querySelectorAll('[data-snd]').forEach(el => el.addEventListener('click', () => play(el.dataset.snd)));
+  document.querySelectorAll('.chip, #menuBtn, .faq summary, details summary, #vmute, #vshForm button').forEach(el => el.addEventListener('click', () => play('tap')));
+  /* a faint tick when the pointer crosses a clip on either timeline */
+  let lastHover = null;
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const c = e.target.closest('.tl-clip, #work.ed-on .reel'); if (!c || c === lastHover) return;
+    lastHover = c; window.ggSnd('tick');
+  });
   soundBtn.addEventListener('click', () => {
     soundOn = !soundOn; soundBtn.setAttribute('aria-pressed', String(soundOn));
+    try { localStorage.setItem('gg-sound', soundOn ? 'on' : 'off'); } catch(e){}
     if (soundOn) play('switch', true);
   });
 
@@ -1943,6 +1983,7 @@ window.GG = (function(){
   const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); };
   function setLike(k, on, btn){
     if (on) likes.add(k); else likes.delete(k); saveLikes();
+    if (window.ggTap) window.ggTap(on ? 'like' : 'tap');
     btn.setAttribute('aria-pressed', String(on));
     btn.classList.remove('pop'); void btn.offsetWidth; if (on) btn.classList.add('pop');
   }
@@ -2033,6 +2074,7 @@ window.GG = (function(){
   function go(i){ i = Math.max(0, Math.min(list.length - 1, i)); feed.children[i].scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
   function open(card){
     const k = card.dataset.k;
+    if (window.ggTap) window.ggTap('open');
     list = originals.filter(c => !c.hidden);
     let start = list.findIndex(c => c.dataset.k === k); if (start < 0){ list = originals.slice(); start = list.findIndex(c => c.dataset.k === k); }
     feed.innerHTML = ''; list.forEach(c => feed.appendChild(slide(c)));
@@ -2053,6 +2095,7 @@ window.GG = (function(){
   }
   function close(fromPop){
     if (!viewerOpen) return;
+    if (window.ggTap) window.ggTap('close');
     viewerOpen = false; vio && vio.disconnect();
     feed.querySelectorAll('video').forEach(v => { v.pause(); detach(v); });
     feed.innerHTML = ''; viewer.hidden = true; setTimeout(() => dispatchEvent(new CustomEvent('gg-viewer', {detail: false})), 0);
@@ -2209,7 +2252,7 @@ window.GG = (function(){
       ph.style.transform = 'translate3d(' + (p * track.clientWidth).toFixed(1) + 'px,0,0)';
       const f = Math.floor(pos * 25); if (f !== lastF){ lastF = f; tcEl.textContent = tcS(pos); }
       let o = seq[seq.length - 1]; for (const s2 of seq){ if (pos < s2.start + s2.w){ o = s2; break; } }
-      if (o.c !== act) show(o.c);
+      if (o.c !== act){ if (act && window.ggSnd) window.ggSnd('cut'); show(o.c); }
       act.style.setProperty('--p', ((pos - o.start) / o.w).toFixed(4));
     }
     function show(card){
@@ -2264,7 +2307,7 @@ window.GG = (function(){
     if ('ResizeObserver' in window) new ResizeObserver(later).observe(document.body);
     new IntersectionObserver(es => {
       inView = es[0].isIntersecting;
-      if (inView && on) mon.classList.add('pwr');
+      if (inView && on && !mon.classList.contains('pwr')){ mon.classList.add('pwr'); if (window.ggSnd) window.ggSnd('power'); }
       const v = vids[cur];
       if (inView && on && v.src && auto && !viewerOpen){ v.play().catch(() => {}); vloop(); } else vids.forEach(x => x.pause());
     }, {threshold: .1}).observe(mon);
@@ -2343,7 +2386,7 @@ window.GG = (function(){
     if (root.classList.contains('intro-on')){
       const end = () => { root.classList.add('intro-out'); setTimeout(() => { root.classList.remove('intro-on', 'intro-out'); intro.remove(); }, 750); };
       const t = setTimeout(end, 1900);
-      const skip = () => { clearTimeout(t); end(); removeEventListener('keydown', skip); };
+      const skip = () => { clearTimeout(t); if (window.ggTap) window.ggTap('clap'); end(); removeEventListener('keydown', skip); };
       intro.addEventListener('click', skip); addEventListener('keydown', skip, {once: true});
     } else intro.remove();
   }
@@ -2363,7 +2406,7 @@ window.GG = (function(){
   const MK = ['#C9AE7E','#4A8FE7','#3BB3C8','#59B55A','#E0B43E','#E0533E','#E06FA8','#9B6BE0','#8C8C8C'];
   const PX = 3; /* one frame of timecode for every 3 pixels scrolled, at 25 fps */
   const tc = f => { f = Math.max(0, Math.round(f)); return p2(Math.floor(f / 90000)) + ':' + p2(Math.floor(f / 1500) % 60) + ':' + p2(Math.floor(f / 25) % 60) + ':' + p2(f % 25); };
-  let secs = [], clips = [], total = 1, raf = 0, lastF = -1;
+  let secs = [], clips = [], total = 1, raf = 0, lastF = -1, lastOn = -1;
   function build(){
     secs = [document.getElementById('top'), ...document.querySelectorAll('main > section')].filter(Boolean);
     total = root.scrollHeight;
@@ -2398,6 +2441,7 @@ window.GG = (function(){
       x = on === clips.length - 1 && y >= total - 1 ? track.clientWidth : c.a.offsetLeft + fr * c.a.offsetWidth; }
     ph.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
     const f = Math.round(y / PX); if (f !== lastF){ lastF = f; tcEl.textContent = tc(f); }
+    if (on !== lastOn){ if (lastOn >= 0 && window.ggSnd) window.ggSnd('mark'); lastOn = on; }
     clips.forEach((cl, i) => { cl.a.classList.toggle('on', i === on); if (i === on) cl.a.setAttribute('aria-current', 'true'); else cl.a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, {passive: true});
