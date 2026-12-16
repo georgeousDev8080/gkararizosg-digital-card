@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-gOvwCCoNZNh9s84L7ls81QMu8CdS0VqCl5ZV//L86K0=' 'sha256-IDXjDuryQ9iLzurGW+lJh3ptmxuYyB2/8HJdJ9Fjvug=' 'sha256-FdkKPa+HYARW/pbIQb0cH7DsVFdUTVNkGtw5mEpp8VY=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-gOvwCCoNZNh9s84L7ls81QMu8CdS0VqCl5ZV//L86K0=' 'sha256-IDXjDuryQ9iLzurGW+lJh3ptmxuYyB2/8HJdJ9Fjvug=' 'sha256-FdkKPa+HYARW/pbIQb0cH7DsVFdUTVNkGtw5mEpp8VY=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-r1hI+kZKPvhNAFjJgDBJ90MhFt6Rctkodb7XU6Rf2jg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα | Videographer Larissa</title>
@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://gararizosgeorge.com/">
 <meta property="og:locale" content="el_GR">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:image" content="https://gararizosgeorge.com/og-image.png?v=2">
+<meta property="og:image" content="https://gararizosgeorge.com/og-image.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα">
 <meta name="twitter:description" content="Reels, events και διαφημιστικά βίντεο για επιχειρήσεις στη Λάρισα. Δείτε τις δουλειές μου, τις τιμές και φτιάξτε το πακέτο σας.">
-<meta name="twitter:image" content="https://gararizosgeorge.com/og-image.png?v=2">
+<meta name="twitter:image" content="https://gararizosgeorge.com/og-image.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#F7F4EE" id="themeColor">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317140F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C9AE7E'/%3E%3C/svg%3E">
@@ -644,6 +644,46 @@ details summary{font-weight:500;font-size:clamp(19px,1.6vw,21px)}
 .rail{--rh:clamp(420px,46vw,640px)}
 @media (max-width:640px){.cta-links{justify-content:center}.scribble{width:78%}.rail{--rh:min(124vw,480px)}}
 @media (prefers-reduced-motion:reduce){.scribble path{animation:none;stroke-dashoffset:0}.scribble.sm path{transition:none;stroke-dashoffset:0}}
+
+/* ============ edit bay: slate, timeline, markers ============ */
+.scribble{display:none}
+.hero .wrap{align-items:center}
+.slate{position:relative;max-width:560px;margin-top:6px;filter:drop-shadow(0 22px 38px rgba(40,30,15,.18))}
+.clap,.slate-b::before{height:42px;background:repeating-linear-gradient(-58deg,#17140F 0 22px,#F7F4EE 22px 44px);border:2px solid #17140F}
+.clap{position:relative;z-index:2;border-radius:4px 4px 0 0;transform-origin:8px 100%;transform:rotate(-20deg);animation:clap 1.25s .55s cubic-bezier(.5,0,.3,1) forwards}
+.clap::before{content:"";position:absolute;left:3px;bottom:3px;width:9px;height:9px;border-radius:50%;background:#C9AE7E;box-shadow:0 0 0 2px #17140F}
+@keyframes clap{0%{transform:rotate(-20deg)}52%{transform:rotate(-24deg)}70%{transform:rotate(.6deg)}80%{transform:rotate(-1.4deg)}90%{transform:rotate(.3deg)}100%{transform:rotate(0)}}
+.slate-b{position:relative;background:#17140F;color:#F2EDE3;border-radius:0 0 6px 6px;padding:0 0 4px}
+.slate-b::before{content:"";display:block;height:20px;border-width:0 2px 2px;opacity:.95}
+.sl-top{display:flex;justify-content:space-between;gap:12px;padding:16px 24px 0}
+.sl-k,.sl-grid dt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;letter-spacing:.14em;color:#C9AE7E;text-transform:uppercase}
+.slate h1{color:#F7F4EE;margin:10px 0 0;padding:0 24px 18px;font-size:clamp(46px,5.4vw,84px);line-height:1.02;border-bottom:1px solid rgba(242,237,227,.16)}
+.slate h1 span{display:block}
+.sl-grid{display:grid;grid-template-columns:1.3fr .7fr 1.2fr;margin:0}
+.sl-grid div{padding:12px 18px 14px 24px;border-right:1px solid rgba(242,237,227,.16)}
+.sl-grid div:last-child{border-right:0}
+.sl-grid dd{margin:4px 0 0;font-family:var(--serif);font-size:clamp(20px,1.9vw,26px);font-weight:500;color:#F7F4EE;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .slate-b{background:#1D1914;box-shadow:inset 0 0 0 1px #2E2922}
+[data-theme="dark"] .clap,[data-theme="dark"] .slate-b::before{background:repeating-linear-gradient(-58deg,#EEE8DD 0 22px,#1D1914 22px 44px);border-color:#EEE8DD}
+.hero .role{margin-top:30px}
+/* timeline */
+.tl{border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.tl-in{display:flex;align-items:center;gap:12px;height:34px}
+.tl-lab,.tl-tc{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-tc{color:var(--ink);min-width:92px;text-align:right}
+.tl-track{position:relative;flex:1;display:flex;gap:2px;height:20px}
+.tl-clip{position:relative;display:flex;align-items:center;min-width:0;padding:0 8px;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--mk) 16%,var(--bg));box-shadow:inset 0 2px 0 var(--mk);color:var(--ink);font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .3s}
+.tl-clip span{overflow:hidden;text-overflow:ellipsis}
+.tl-clip.on{background:color-mix(in srgb,var(--mk) 34%,var(--bg))}
+.tl-clip:hover{background:color-mix(in srgb,var(--mk) 28%,var(--bg))}
+.tl-ph{position:absolute;z-index:2;left:0;top:-7px;bottom:-5px;width:2px;margin-left:-1px;background:#E5322B;pointer-events:none;will-change:transform}
+.tl-ph::before{content:"";position:absolute;left:-5px;top:0;border:6px solid transparent;border-top:7px solid #E5322B;border-bottom:0}
+main>section{scroll-margin-top:104px}
+main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padding:4px 10px 4px 22px;border-radius:2px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);background:radial-gradient(circle at 11px 50%,var(--mk,#C9AE7E) 0 4.5px,transparent 5px),var(--tint)}
+.mnav{padding-top:calc(118px + env(safe-area-inset-top))}
+@media (max-width:860px){.tl-in{height:28px;gap:8px}.tl-clip span{display:none}.tl-lab{display:none}.tl-tc{min-width:84px;font-size:11px}.tl-track{height:14px}}
+@media (max-width:640px){.slate{max-width:none;margin-top:0}.slate h1{padding:0 18px 14px;font-size:clamp(42px,12.6vw,60px)}.sl-top{padding:14px 18px 0}.sl-grid div{padding:10px 10px 12px 18px}.sl-grid dd{font-size:19px}.clap,.slate-b::before{height:34px}.slate-b::before{height:16px}main>section{scroll-margin-top:96px}}
+@media (prefers-reduced-motion:reduce){.clap{animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -674,6 +714,9 @@ details summary{font-weight:500;font-size:clamp(19px,1.6vw,21px)}
       </div>
     </div>
   </div>
+  <div class="tl" id="tl" aria-hidden="true">
+    <div class="wrap tl-in"><span class="tl-lab">V1</span><div class="tl-track" id="tlTrack"><div class="tl-ph" id="tlPh"></div></div><span class="tl-tc" id="tlTc">00:00:00:00</span></div>
+  </div>
 </nav>
 <div class="mnav" id="mnav" aria-hidden="true">
   <ol>
@@ -699,9 +742,18 @@ details summary{font-weight:500;font-size:clamp(19px,1.6vw,21px)}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="where in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="city">Λάρισα</span></span>
-      <h1 class="in d1" data-i="name"><span>Γιώργος</span><span>Γκαραρίζος</span></h1>
-      <svg class="scribble in d2" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 46 7, 92 17, 142 11 S 236 4, 292 12 S 372 16, 416 8"/></svg>
+      <div class="slate in d1">
+        <div class="clap" aria-hidden="true"></div>
+        <div class="slate-b">
+          <div class="sl-top"><span class="sl-k"><span class="l-el">ΠΑΡΑΓΩΓΗ</span><span class="l-en">PRODUCTION</span></span><span class="sl-k">25 FPS</span></div>
+          <h1 class="sl-name" data-i="name"><span>Γιώργος</span><span>Γκαραρίζος</span></h1>
+          <dl class="sl-grid">
+            <div><dt><span class="l-el">ΣΚΗΝΗ</span><span class="l-en">SCENE</span></dt><dd><span class="l-el">Λάρισα</span><span class="l-en">Larissa</span></dd></div>
+            <div><dt>TAKE</dt><dd id="slTake">01</dd></div>
+            <div><dt><span class="l-el">ΗΜΕΡΟΜΗΝΙΑ</span><span class="l-en">DATE</span></dt><dd id="slDate">16.12.26</dd></div>
+          </dl>
+        </div>
+      </div>
       <p class="role in d2" data-i="role"><b>Βιντεογράφος στη Λάρισα.</b> Αναλαμβάνω ολόκληρη την παραγωγή, από το πρώτο πλάνο ως το τελικό αρχείο.</p>
       <div class="cta in d3">
         <a class="btn primary" href="#work" data-snd="tap">
@@ -737,7 +789,6 @@ details summary{font-weight:500;font-size:clamp(19px,1.6vw,21px)}
     <div class="work-head">
       <div class="rv">
         <h2><span class="l-el">Δουλειές</span><span class="l-en">Work</span></h2>
-        <svg class="scribble sm" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 60 15, 120 5, 190 11 S 330 15, 417 6"/></svg>
         <p class="work-sub"><span class="l-el">Πρόσφατα βίντεο σε κάθε format. Πατήστε ένα για να το δείτε ολόκληρο, με ήχο.</span><span class="l-en">Recent videos in every format. Tap one to watch it in full, with sound.</span></p>
       </div>
       <div class="chips" role="group" aria-label="Φίλτρο"><button class="chip" type="button" data-f="all" aria-pressed="true"><span class="l-el">Όλα</span><span class="l-en">All</span></button><button class="chip" type="button" data-f="beauty" aria-pressed="false">Beauty</button><button class="chip" type="button" data-f="food" aria-pressed="false"><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span></button><button class="chip" type="button" data-f="cars" aria-pressed="false"><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span></button><button class="chip" type="button" data-f="cine" aria-pressed="false">Cinematic</button></div>
@@ -1880,6 +1931,54 @@ window.GG = (function(){
     new MutationObserver(upd).observe(root, {attributes: true, attributeFilter: ['class']});
     const v = document.getElementById('viewer'); if (v) new MutationObserver(upd).observe(v, {attributes: true, attributeFilter: ['hidden']});
   }
+})();
+</script>
+<script>
+/* the edit bay: slate details and a timeline that follows the page */
+(function(){
+  const root = document.documentElement;
+  /* slate: today's date and a take that goes up with every visit */
+  const d = new Date(), p2 = n => String(n).padStart(2, '0');
+  const sd = document.getElementById('slDate'); if (sd) sd.textContent = p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2);
+  const st = document.getElementById('slTake');
+  if (st){ let t = 1; try { t = (parseInt(localStorage.getItem('gg-take') || '0', 10) || 0) + 1; localStorage.setItem('gg-take', String(t)); } catch(e){} st.textContent = p2(Math.min(t, 99)); }
+  /* timeline */
+  const track = document.getElementById('tlTrack'), ph = document.getElementById('tlPh'), tcEl = document.getElementById('tlTc');
+  if (!track) return;
+  const LBL = {top:['Κλακέτα','Slate'], work:['Δουλειές','Work'], fields:['Υπηρεσίες','Services'], pricing:['Τιμές','Pricing'], terms:['Όροι','Terms'], process:['Διαδικασία','Process'], why:['Γιατί εγώ','Why me'], faq:['Ερωτήσεις','FAQ'], contact:['Επικοινωνία','Contact']};
+  const MK = ['#C9AE7E','#4A8FE7','#3BB3C8','#59B55A','#E0B43E','#E0533E','#E06FA8','#9B6BE0','#8C8C8C'];
+  const PX = 3; /* one frame of timecode for every 3 pixels scrolled, at 25 fps */
+  const tc = f => { f = Math.max(0, Math.round(f)); return p2(Math.floor(f / 90000)) + ':' + p2(Math.floor(f / 1500) % 60) + ':' + p2(Math.floor(f / 25) % 60) + ':' + p2(f % 25); };
+  let secs = [], clips = [], total = 1, raf = 0, lastF = -1;
+  function build(){
+    secs = [document.getElementById('top'), ...document.querySelectorAll('main > section')].filter(Boolean);
+    total = root.scrollHeight;
+    [...track.querySelectorAll('.tl-clip')].forEach(c => c.remove());
+    clips = secs.map((sec, i) => {
+      const start = sec.getBoundingClientRect().top + scrollY, end = i < secs.length - 1 ? secs[i + 1].getBoundingClientRect().top + scrollY : total;
+      const a = document.createElement('a'); a.className = 'tl-clip'; a.href = '#' + sec.id; a.tabIndex = -1;
+      a.style.flex = Math.max(1, end - start) + ' 1 0'; a.style.setProperty('--mk', MK[i % MK.length]);
+      const l = LBL[sec.id] || [sec.id, sec.id]; a.innerHTML = '<span><span class="l-el">' + l[0] + '</span><span class="l-en">' + l[1] + '</span></span>';
+      track.insertBefore(a, ph);
+      sec.style.setProperty('--mk', MK[i % MK.length]);
+      const h = sec.querySelector('h2'); if (h && sec.id !== 'top') h.setAttribute('data-tc', 'V1 · ' + tc(start / PX));
+      return {a, start};
+    });
+    update();
+  }
+  function update(){
+    raf = 0;
+    const max = Math.max(1, total - innerHeight), pr = Math.min(1, Math.max(0, scrollY / max));
+    ph.style.transform = 'translate3d(' + (pr * track.clientWidth).toFixed(1) + 'px,0,0)';
+    const f = Math.round(scrollY / PX); if (f !== lastF){ lastF = f; tcEl.textContent = tc(f); }
+    const y = scrollY + innerHeight * .35; let on = 0; clips.forEach((c, i) => { if (y >= c.start) on = i; });
+    clips.forEach((c, i) => c.a.classList.toggle('on', i === on));
+  }
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, {passive: true});
+  let bt; const later = () => { clearTimeout(bt); bt = setTimeout(build, 150); };
+  addEventListener('resize', later); addEventListener('load', build);
+  if ('ResizeObserver' in window) new ResizeObserver(later).observe(document.body);
+  build();
 })();
 </script>
 </body>
