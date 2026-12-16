@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-e7+RI9hsKch/h8r4gSnI+Rt+/Yzx+JfksKMYnXHHYaA=' 'sha256-OD5YdEN7hzGic6IIsdnGN3KnR+eJmfYBOcwfp8RdIH4=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-K8ampWW4BW7172obMq/RDtlAR7wJsP9Rti0Zn7kA+MU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-e7+RI9hsKch/h8r4gSnI+Rt+/Yzx+JfksKMYnXHHYaA=' 'sha256-OD5YdEN7hzGic6IIsdnGN3KnR+eJmfYBOcwfp8RdIH4=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-auilP0BPVi5D/WlUNeQF5tclP1EikY5z7VPaeNGAzMA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα | Videographer Larissa</title>
@@ -805,6 +805,27 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
 /* contact clock */
 .contact .clock{margin:0 0 22px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--band-muted)}
 .contact .clock time{color:#C9AE7E;font-variant-numeric:tabular-nums}
+
+/* the timeline is the navigation on computers */
+main>section,#top{scroll-margin-top:var(--navh,146px)}
+@media (min-width:861px){
+  nav ul li{display:none!important}
+  nav ul li:has(.brief-link){display:list-item!important}
+  nav ul .brief-link{color:var(--ink)}
+  .tl-in{height:46px;gap:16px}
+  .tl-lab{display:flex;align-items:center;gap:7px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .tl-lab svg{width:16px;height:16px}
+  .tl-track{height:28px;gap:3px}
+  nav .wrap{height:58px}
+  .tl-clip{min-width:max-content;cursor:pointer;font-size:12.5px;font-weight:600;padding:0 10px;transition:background-color .25s,transform .35s var(--ease)}
+  .tl-clip:hover{transform:translateY(-2px)}
+  .tl-clip span{overflow:visible}
+  .tl-clip.on{font-weight:700}
+  .tl-clip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .tl-ph{top:-8px;bottom:-6px}
+}
+@media (min-width:861px) and (max-width:1180px){.tl-lab>span{display:none}.tl-clip{font-size:11.5px;padding:0 7px}.tl-in{gap:12px}}
+@media (min-width:861px) and (max-width:1040px){.tl-tc{display:none}.tl-track{gap:2px}.tl-clip{padding:0 6px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -835,8 +856,8 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
       </div>
     </div>
   </div>
-  <div class="tl" id="tl" aria-hidden="true">
-    <div class="wrap tl-in"><span class="tl-lab">V1</span><div class="tl-track" id="tlTrack"><div class="tl-ph" id="tlPh"></div></div><span class="tl-tc" id="tlTc">00:00:00:00</span></div>
+  <div class="tl" id="tl">
+    <div class="wrap tl-in"><span class="tl-lab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v10.5l-2.2-1.9a1.6 1.6 0 0 0-2.3 2.2L9 19.5c1 1 2.2 1.5 3.6 1.5H15a5 5 0 0 0 5-5v-4.5a1.5 1.5 0 0 0-3 0V11a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-3 0V3a1.5 1.5 0 0 0-3 0z"/></svg><span class="l-el">Ενότητες</span><span class="l-en">Sections</span></span><div class="tl-track" id="tlTrack" role="list" aria-label="Ενότητες της σελίδας"><div class="tl-ph" id="tlPh"></div></div><span class="tl-tc" id="tlTc">00:00:00:00</span></div>
   </div>
 </nav>
 <div class="mnav" id="mnav" aria-hidden="true">
@@ -2156,7 +2177,7 @@ window.GG = (function(){
     [...track.querySelectorAll('.tl-clip')].forEach(c => c.remove());
     clips = secs.map((sec, i) => {
       const start = sec.getBoundingClientRect().top + scrollY, end = i < secs.length - 1 ? secs[i + 1].getBoundingClientRect().top + scrollY : total;
-      const a = document.createElement('a'); a.className = 'tl-clip'; a.href = '#' + sec.id; a.tabIndex = -1;
+      const a = document.createElement('a'); a.className = 'tl-clip'; a.href = '#' + sec.id; a.setAttribute('role', 'listitem'); a.dataset.snd = 'tap';
       a.style.flex = Math.max(1, end - start) + ' 1 0'; a.style.setProperty('--mk', MK[i % MK.length]);
       const l = LBL[sec.id] || [sec.id, sec.id]; a.innerHTML = '<span><span class="l-el">' + l[0] + '</span><span class="l-en">' + l[1] + '</span></span>';
       track.insertBefore(a, ph);
@@ -2166,13 +2187,25 @@ window.GG = (function(){
     });
     update();
   }
+  /* the reading line sits just under the bar, so a section's clip lights up exactly when the
+     section reaches the top; over the last screen of the page it slides down to the very end */
+  const navEl2 = document.getElementById('nav');
+  function readLine(){
+    const ih = innerHeight, nh = navEl2 ? navEl2.offsetHeight : 0, rem = Math.max(0, total - (scrollY + ih));
+    return scrollY + nh + 1 + (rem < ih ? (ih - nh - 1) * (1 - rem / ih) : 0);
+  }
   function update(){
     raf = 0;
-    const max = Math.max(1, total - innerHeight), pr = Math.min(1, Math.max(0, scrollY / max));
-    ph.style.transform = 'translate3d(' + (pr * track.clientWidth).toFixed(1) + 'px,0,0)';
-    const f = Math.round(scrollY / PX); if (f !== lastF){ lastF = f; tcEl.textContent = tc(f); }
-    const y = scrollY + innerHeight * .35; let on = 0; clips.forEach((c, i) => { if (y >= c.start) on = i; });
-    clips.forEach((c, i) => c.a.classList.toggle('on', i === on));
+    total = root.scrollHeight;
+    const y = readLine();
+    let on = 0; clips.forEach((c, i) => { if (y >= c.start) on = i; });
+    const c = clips[on];
+    let x = 0;
+    if (c){ const end = on < clips.length - 1 ? clips[on + 1].start : total, fr = Math.min(1, Math.max(0, (y - c.start) / Math.max(1, end - c.start)));
+      x = on === clips.length - 1 && y >= total - 1 ? track.clientWidth : c.a.offsetLeft + fr * c.a.offsetWidth; }
+    ph.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    const f = Math.round(y / PX); if (f !== lastF){ lastF = f; tcEl.textContent = tc(f); }
+    clips.forEach((cl, i) => { cl.a.classList.toggle('on', i === on); if (i === on) cl.a.setAttribute('aria-current', 'true'); else cl.a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, {passive: true});
   let bt; const later = () => { clearTimeout(bt); bt = setTimeout(build, 150); };
