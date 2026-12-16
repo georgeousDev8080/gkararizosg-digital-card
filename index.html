@@ -316,6 +316,23 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
 .vnav .vbtn[disabled]{opacity:.3;cursor:default}
 @media (hover:none),(max-width:640px){.vnav{display:none}}
 
+/* hero: clips play inside the frame as it changes format */
+.hv{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .8s ease;background:#0B0C0F}
+.frame.live .hv{opacity:1}
+.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);filter:blur(6px) brightness(1.15);transition:opacity .9s ease,transform 3.6s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+.hv video.on{opacity:1;transform:scale(1);filter:none}
+.hv::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent 26%,transparent 62%,rgba(0,0,0,.55));pointer-events:none}
+.frame.live{cursor:pointer}
+.frame.live::before{opacity:0}
+.frame.live .hud,.frame.live .ratio{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.frame.live .ratio small{color:rgba(255,255,255,.8)}
+.frame.live .tick{border-color:#fff}
+.frame.live .focus{border-color:#fff;opacity:.55}
+.frame.live .focus::after{background:#fff}
+.frame .tick,.frame .focus,.frame .hud,.frame .ratio{z-index:1}
+.frame.flash::after{content:"";position:absolute;inset:0;z-index:2;background:#fff;animation:flash .5s ease-out forwards;pointer-events:none}
+@keyframes flash{from{opacity:.35}to{opacity:0}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .in,.rv{opacity:1;transform:none}
@@ -373,6 +390,7 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
 
     <div class="stage in d4" id="stage" aria-hidden="true">
       <div class="frame" id="frame">
+        <div class="hv" id="hv"><video muted playsinline loop preload="none"></video><video muted playsinline loop preload="none"></video></div>
         <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
         <span class="focus"></span>
         <div class="hud"><span class="rec"><span class="dot"></span>REC</span><span id="tc">00:00:00:00</span></div>
@@ -395,30 +413,30 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
     </div>
   </div>
   <div class="rail" id="rail"><div class="track" id="track">
-<button class="reel" type="button" data-k="pennyt" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="0:30" data-snd="shutter">
-<span class="rl-media"><img src="work/pennyt.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/pennyt_p.mp4" aria-hidden="true"></video>
-<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
-<span class="rl-cap"><b>Makeup transition</b><small>Beauty · 0:30</small></span></button>
-<button class="reel" type="button" data-k="audiloop" data-cat="cars" data-ar="v" data-ratio="9:16" data-dur="0:12" data-snd="shutter">
-<span class="rl-media"><img src="work/audiloop.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/audiloop_p.mp4" aria-hidden="true"></video>
-<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
-<span class="rl-cap"><b>Audi A6 · Golden hour</b><small><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span> · 0:12</small></span></button>
 <button class="reel" type="button" data-k="stoa" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="0:49" data-snd="shutter">
 <span class="rl-media"><img src="work/stoa.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/stoa_p.mp4" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b>STOĀ · Brunch</b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 0:49</small></span></button>
-<button class="reel" type="button" data-k="spilia" data-cat="cine" data-ar="w" data-ratio="2.39:1" data-dur="0:46" data-snd="shutter">
-<span class="rl-media" style="--ar:2.39"><img src="work/spilia.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/spilia_p.mp4" aria-hidden="true"></video>
-<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>2.39:1</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
-<span class="rl-cap"><b><span class="l-el">Σπηλιά · Χειμώνας</span><span class="l-en">Spilia · Winter</span></b><small>Cinematic · 0:46</small></span></button>
-<button class="reel" type="button" data-k="lena" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="1:00" data-snd="shutter">
-<span class="rl-media"><img src="work/lena.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/lena_p.mp4" aria-hidden="true"></video>
+<button class="reel" type="button" data-k="pennyt" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="0:30" data-snd="shutter">
+<span class="rl-media"><img src="work/pennyt.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/pennyt_p.mp4" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
-<span class="rl-cap"><b>Glam makeup</b><small>Beauty · 1:00</small></span></button>
+<span class="rl-cap"><b>Makeup transition</b><small>Beauty · 0:30</small></span></button>
 <button class="reel" type="button" data-k="petit" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="2:27" data-snd="shutter">
 <span class="rl-media"><img src="work/petit.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/petit_p.mp4" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b><span class="l-el">Petit Amour · Χριστούγεννα</span><span class="l-en">Petit Amour · Christmas</span></b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 2:27</small></span></button>
+<button class="reel" type="button" data-k="spilia" data-cat="cine" data-ar="w" data-ratio="2.39:1" data-dur="0:46" data-snd="shutter">
+<span class="rl-media" style="--ar:2.39"><img src="work/spilia.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/spilia_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>2.39:1</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Σπηλιά · Χειμώνας</span><span class="l-en">Spilia · Winter</span></b><small>Cinematic · 0:46</small></span></button>
+<button class="reel" type="button" data-k="audiloop" data-cat="cars" data-ar="v" data-ratio="9:16" data-dur="0:12" data-snd="shutter">
+<span class="rl-media"><img src="work/audiloop.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/audiloop_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b>Audi A6 · Golden hour</b><small><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span> · 0:12</small></span></button>
+<button class="reel" type="button" data-k="lena" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="1:00" data-snd="shutter">
+<span class="rl-media"><img src="work/lena.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/lena_p.mp4" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b>Glam makeup</b><small>Beauty · 1:00</small></span></button>
 <button class="reel" type="button" data-k="audifilm" data-cat="cars" data-ar="w" data-ratio="2.39:1" data-dur="0:10" data-snd="shutter">
 <span class="rl-media" style="--ar:2.39"><img src="work/audifilm.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="work/audifilm_p.mp4" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>2.39:1</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
@@ -1081,6 +1099,7 @@ window.GG = (function(){
     frame.classList.add('shift');
     fit();
     setTimeout(() => { ratio.textContent = formats[i].r; use.textContent = T[lang].fmt[i]; frame.classList.remove('shift'); }, 420);
+  frame.dispatchEvent(new CustomEvent('fmt', {detail: {now: formats[i].r, next: formats[(i + 1) % formats.length].r}}));
   }
   ratio.textContent = formats[0].r; use.textContent = T[lang].fmt[0]; fit();
   addEventListener('resize', fit);
@@ -1292,6 +1311,46 @@ window.GG = (function(){
     }
   });
 
+
+  /* hero frame: a random clip that fits each format, crossfading as the frame changes shape */
+  (function(){
+    const fr = document.getElementById('frame'), hv = document.getElementById('hv');
+    if (!fr || !hv || !auto) return;
+    const vids = [...hv.querySelectorAll('video')];
+    const wide = originals.filter(c => c.dataset.ar === 'w').map(c => c.dataset.k);
+    const tall = originals.filter(c => c.dataset.ar === 'v').map(c => c.dataset.k);
+    let cur = 0, curK = null, ready = null, heroIn = true, started = false;
+    const pickFor = r => { const pool = (r === '16:9' ? wide : tall).filter(k => k !== curK); return pool[Math.floor(Math.random() * pool.length)]; };
+    function prep(r){
+      const v = vids[1 - cur], k = pickFor(r);
+      v.classList.remove('on'); v.dataset.k = k;
+      v.src = 'work/' + k + '_p.mp4'; v.preload = 'auto';
+      v.onloadedmetadata = () => { try { v.currentTime = Math.random() * Math.max(0, v.duration - 3.4); } catch(e){} };
+      ready = r;
+    }
+    function swap(r){
+      if (ready !== r) prep(r);
+      const nv = vids[1 - cur], ov = vids[cur];
+      const go = () => {
+        nv.play().then(() => {
+          nv.classList.add('on'); ov.classList.remove('on'); curK = nv.dataset.k; cur = 1 - cur;
+          fr.classList.add('live'); fr.classList.remove('flash'); void fr.offsetWidth; fr.classList.add('flash');
+          setTimeout(() => ov.pause(), 900);
+        }).catch(() => {});
+      };
+      if (nv.readyState >= 2) go(); else nv.addEventListener('canplay', go, {once: true});
+    }
+    fr.addEventListener('fmt', e => { if (!heroIn || document.hidden || viewerOpen) return; swap(e.detail.now); setTimeout(() => prep(e.detail.next), 1200); });
+    new IntersectionObserver(es => {
+      heroIn = es[0].isIntersecting;
+      const v = vids[cur];
+      if (!heroIn){ v.pause(); }
+      else if (started){ v.play().catch(() => {}); }
+    }).observe(fr);
+    fr.addEventListener('click', () => { if (curK && fr.classList.contains('live')){ const c = originals.find(o => o.dataset.k === curK); if (c) open(c); } });
+    /* first clip in the opening 16:9 frame, then follow the format cycle */
+    addEventListener('load', () => { started = true; swap('16:9'); setTimeout(() => prep('9:16'), 1200); });
+  })();
   addEventListener('load', () => { rebuild(); requestAnimationFrame(frame); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(rebuild, 200); });
 })();
