@@ -394,7 +394,7 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
         <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
         <span class="focus"></span>
         <div class="hud"><span class="rec"><span class="dot"></span>REC</span><span id="tc">00:00:00:00</span></div>
-        <div class="ratio swap"><span id="ratio">16:9</span><small id="use"></small></div>
+        <div class="ratio swap"><span id="ratio">2.39:1</span><small id="use"></small></div>
       </div>
       <span class="caption" data-i="caption">Ένα γύρισμα, κάθε format.</span>
     </div>
@@ -775,7 +775,7 @@ window.GG = (function(){
       copy:'Αντιγραφή email', copied:'Το email αντιγράφηκε', save:'Αποθήκευση επαφής',
       fname:'Γιώργος Γκαραρίζος', fline:'Βιντεογράφος στη Λάρισα · Instagram @gararizosgeorge',
       langLabel:'Switch to English', themeLabel:'Αλλαγή θέματος', soundLabel:'Ήχοι',
-      fmt:['YouTube, ιστοσελίδα','Reels, TikTok, Stories','Instagram feed, LinkedIn','Τετράγωνο post']
+      fmt:['Cinematic, YouTube, ιστοσελίδα','Reels, TikTok, Stories']
     },
     en: {
       f1t:'Beauty &amp; makeup',
@@ -811,7 +811,7 @@ window.GG = (function(){
       copy:'Copy email', copied:'Email copied', save:'Save contact',
       fname:'George Gkararizos', fline:'Videographer in Larissa, Greece · Instagram @gararizosgeorge',
       langLabel:'Αλλαγή σε Ελληνικά', themeLabel:'Toggle theme', soundLabel:'Sounds',
-      fmt:['YouTube, website','Reels, TikTok, Stories','Instagram feed, LinkedIn','Square post']
+      fmt:['Cinematic, YouTube, website','Reels, TikTok, Stories']
     }
   };
   const root = document.documentElement;
@@ -1090,7 +1090,7 @@ window.GG = (function(){
   })(t0);
 
   /* ---------- frame through the formats ---------- */
-  const formats = [{r:'16:9',w:16,h:9},{r:'9:16',w:9,h:16},{r:'4:5',w:4,h:5},{r:'1:1',w:1,h:1}];
+  const formats = [{r:'2.39:1',w:2.39,h:1},{r:'9:16',w:9,h:16}];
   const stage = document.getElementById('stage'), frame = document.getElementById('frame');
   const ratio = document.getElementById('ratio'), use = document.getElementById('use');
   let i = 0;
@@ -1324,7 +1324,8 @@ window.GG = (function(){
     const wide = originals.filter(c => c.dataset.ar === 'w').map(c => c.dataset.k);
     const tall = originals.filter(c => c.dataset.ar === 'v').map(c => c.dataset.k);
     let cur = 0, curK = null, ready = null, heroIn = true, started = false;
-    const pickFor = r => { const pool = (r === '16:9' ? wide : tall).filter(k => k !== curK); return pool[Math.floor(Math.random() * pool.length)]; };
+    const lastOf = {};
+    const pickFor = r => { const t = r === '9:16' ? 'tall' : 'wide', all = t === 'tall' ? tall : wide; let pool = all.filter(k => k !== curK && k !== lastOf[t]); if (!pool.length) pool = all.filter(k => k !== curK); const k = pool[Math.floor(Math.random() * pool.length)]; lastOf[t] = k; return k; };
     function prep(r){
       const v = vids[1 - cur], k = pickFor(r);
       v.classList.remove('on'); v.dataset.k = k;
@@ -1352,8 +1353,8 @@ window.GG = (function(){
       else if (started){ v.play().catch(() => {}); }
     }).observe(fr);
     fr.addEventListener('click', () => { if (curK && fr.classList.contains('live')){ const c = originals.find(o => o.dataset.k === curK); if (c) open(c); } });
-    /* first clip in the opening 16:9 frame, then follow the format cycle */
-    addEventListener('load', () => { started = true; swap('16:9'); setTimeout(() => prep('9:16'), 1200); });
+    /* first clip in the opening wide frame, then follow the format cycle */
+    addEventListener('load', () => { started = true; swap('2.39:1'); setTimeout(() => prep('9:16'), 1200); });
   })();
   addEventListener('load', () => { rebuild(); requestAnimationFrame(frame); });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(rebuild, 200); });
