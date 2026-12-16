@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-gOvwCCoNZNh9s84L7ls81QMu8CdS0VqCl5ZV//L86K0=' 'sha256-W3bq0TDxPH4Pe3sEqHmyfUPi4oR29q4CcvKfOhJ4QnY=' 'sha256-xtThY1UCqo5Ma1hNoWZV60hEMJgEpOnvcxYQJ6unHIY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-gOvwCCoNZNh9s84L7ls81QMu8CdS0VqCl5ZV//L86K0=' 'sha256-W3bq0TDxPH4Pe3sEqHmyfUPi4oR29q4CcvKfOhJ4QnY=' 'sha256-hV5DIXS8whNmn/h8Gua5MVnj8CXKyowtLV6tiJpusdo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα | Videographer Larissa</title>
@@ -337,6 +337,59 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
 @keyframes flash{from{opacity:.35}to{opacity:0}}
 
 .rl-media,.vslide,.hv{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* client quotes: a message that pops up on the video */
+.rl-quote{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:flex;gap:10px;align-items:flex-start;padding:10px 12px 11px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.94);color:#14161A;box-shadow:0 8px 28px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:left;opacity:0;transform:translateY(14px) scale(.94);transform-origin:left bottom}
+.reel.seen .rl-quote{animation:qpop .7s 1.1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes qpop{to{opacity:1;transform:none}}
+.q-av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#14161A;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}
+.q-b{min-width:0;display:block}
+.q-n{display:block;font-size:12.5px;font-weight:800;line-height:1.3}
+.q-n i{font-style:normal;font-weight:600;color:#6B717C}
+.q-t{display:block;margin-top:2px;font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vinfo .rl-quote{position:static;opacity:1;transform:none;animation:none;max-width:420px;margin:0 0 16px;pointer-events:auto}
+.vinfo .q-t{-webkit-line-clamp:unset;font-size:15px}
+@media (prefers-reduced-motion:reduce){.rl-quote{opacity:1;transform:none}.reel.seen .rl-quote{animation:none}}
+
+/* clean, minimal pass: quieter type, fewer accents, more air */
+:root{--blue:#14161A;--band:#F5F5F3;--band-ink:#14161A;--band-muted:#5B616C;--band-line:#E4E6EA;--band-accent:#14161A}
+[data-theme="dark"]{--blue:#ECEDEF;--band:#14171C;--band-ink:#ECEDEF;--band-muted:#9AA1AC;--band-line:#252931;--band-accent:#ECEDEF}
+.brand{font-weight:700}
+.brand .dot{display:none}
+nav ul{font-weight:500}
+nav ul li:has(a[href="#terms"]){display:none}
+h1{font-weight:600;letter-spacing:-.04em;font-size:clamp(46px,5.4vw,84px)}
+h2{font-weight:600;letter-spacing:-.03em}
+.role b{font-weight:600}
+.btn{border-width:1px;font-weight:600}
+.btn.primary:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg));border-color:color-mix(in srgb,var(--ink) 82%,var(--bg));color:var(--bg)}
+.btn:not(.primary):hover{border-color:var(--ink);color:var(--ink);background:var(--tint)}
+.btn.txt{border-color:transparent;padding:0 12px}
+.btn.txt:hover{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+section{border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.fields{gap:0 48px}
+.field{padding:32px 0 36px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.field:hover{transform:none;border-color:var(--ink)}
+.field svg{width:30px;height:30px;margin-bottom:20px;color:var(--muted)}
+.field svg .acc{color:var(--muted);stroke:var(--muted)}
+.field h3{font-weight:600}
+.field .spec::before{background:var(--ink)}
+.field .ex{border-top:0;padding-top:4px;color:var(--muted)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;width:auto;height:auto;border-radius:0;background:none;color:var(--muted);font-weight:600;font-size:14px;letter-spacing:.06em;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.steps h3,.reason h3{font-weight:600}
+.reason svg{color:var(--muted);width:24px;height:24px}
+.plan{border-radius:16px}
+.plan h3{font-weight:700}
+.plan .price{font-weight:600}
+.plan .tagp{background:var(--tint);color:var(--ink);font-weight:700}
+.plan.hi .tagp{background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg)}
+[data-theme="dark"] .plan .tagp{color:var(--ink)}
+[data-theme="dark"] .plan.hi .tagp{color:var(--bg)}
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-weight:600}
+.mail{font-weight:600;border-bottom-width:1px}
+.chip{font-weight:600}
+.rl-cap b{font-weight:600}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .in,.rv{opacity:1;transform:none}
@@ -383,7 +436,7 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
         <a class="btn primary" href="mailto:gkararizosg@gmail.com" data-snd="tap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
           <span data-i="sendEmail">Στείλτε email</span></a>
-        <a class="btn" href="https://www.instagram.com/gararizosgeorge/" target="_blank" rel="noopener noreferrer" data-snd="tap">
+        <a class="btn txt" href="https://www.instagram.com/gararizosgeorge/" target="_blank" rel="noopener noreferrer" data-snd="tap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
           Instagram</a>
         <a class="btn brief-link" href="brief.html" data-snd="tap">
@@ -419,7 +472,7 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
   <div class="rail" id="rail"><div class="track" id="track">
 <button class="reel" type="button" data-k="stoa" data-n="13" data-a="1" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="0:49" data-snd="shutter">
 <span class="rl-media"><img src="work/stoa.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
-<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-quote"><span class="q-av" aria-hidden="true">S</span><span class="q-b"><span class="q-n">STOĀ <i><span class="l-el">· μήνυμα πελάτη</span><span class="l-en">· client message</span></i></span><span class="q-t"><span class="l-el">«Πολύ ωραίο είναι, μπράβο σου για την δουλειά σου!!!»</span><span class="l-en">“Really beautiful, well done on your work!!!”</span></span></span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b>STOĀ · Brunch</b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 0:49</small></span></button>
 <button class="reel" type="button" data-k="pennyt" data-n="8" data-a="1" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="0:30" data-snd="shutter">
 <span class="rl-media"><img src="work/pennyt.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
@@ -427,7 +480,7 @@ html[lang="el"] .l-en,html[lang="en"] .l-el{display:none!important}
 <span class="rl-cap"><b>Makeup transition</b><small>Beauty · 0:30</small></span></button>
 <button class="reel" type="button" data-k="petit" data-n="32" data-a="1" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="2:27" data-snd="shutter">
 <span class="rl-media"><img src="work/petit.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
-<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-quote"><span class="q-av" aria-hidden="true">PA</span><span class="q-b"><span class="q-n">Petit Amour <i><span class="l-el">· μήνυμα πελάτη</span><span class="l-en">· client message</span></i></span><span class="q-t"><span class="l-el">«Τέλειο τέλειο Γιώργο! Πάρα πάρα πολύ ωραίο. Έχεις μεγάλο ταλέντο!»</span><span class="l-en">“Perfect, perfect Giorgos! Really, really beautiful. You have great talent!”</span></span></span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b><span class="l-el">Petit Amour · Χριστούγεννα</span><span class="l-en">Petit Amour · Christmas</span></b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 2:27</small></span></button>
 <button class="reel" type="button" data-k="spilia" data-n="13" data-a="1" data-cat="cine" data-ar="w" data-ratio="2.39:1" data-dur="0:46" data-snd="shutter">
 <span class="rl-media" style="--ar:2.39"><img src="work/spilia.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
@@ -1202,6 +1255,7 @@ window.GG = (function(){
   const pio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target.querySelector('video'), card = e.target;
     card._in = e.isIntersecting;
+    if (e.isIntersecting) card.classList.add('seen');
     if (e.isIntersecting && auto){
       previewURL(card.dataset.k).then(u => {
         if (!card._in) return;
@@ -1287,6 +1341,7 @@ window.GG = (function(){
     v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = 'work/' + k + '.jpg'; v.loop = true; v.disablePictureInPicture = true; v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nodownload'); v._k = k; v._n = +c.dataset.n; v._a = c.dataset.a === '1';
     const cap = c.querySelector('.rl-cap');
     const info = document.createElement('div'); info.className = 'vinfo'; info.innerHTML = cap.innerHTML;
+    const qt = c.querySelector('.rl-quote'); if (qt){ const qc = qt.cloneNode(true); info.prepend(qc); }
     const bar = document.createElement('div'); bar.className = 'vbar'; bar.innerHTML = '<i></i>';
     const dd = c.dataset.dur.split(':'), dsec = (+dd[0]) * 60 + (+dd[1]);
     v.addEventListener('timeupdate', () => { const D = isFinite(v.duration) && v.duration ? v.duration : dsec; if (D) bar.firstChild.style.width = Math.min(100, v.currentTime / D * 100) + '%'; });
