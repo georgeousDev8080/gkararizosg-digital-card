@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-/UVts3g9y+/APM9DbgxPcWYHAyY9BGM7ahTIeQpksi0=' 'sha256-FdkKPa+HYARW/pbIQb0cH7DsVFdUTVNkGtw5mEpp8VY=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-r1hI+kZKPvhNAFjJgDBJ90MhFt6Rctkodb7XU6Rf2jg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-e7+RI9hsKch/h8r4gSnI+Rt+/Yzx+JfksKMYnXHHYaA=' 'sha256-OD5YdEN7hzGic6IIsdnGN3KnR+eJmfYBOcwfp8RdIH4=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-K8ampWW4BW7172obMq/RDtlAR7wJsP9Rti0Zn7kA+MU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα | Videographer Larissa</title>
@@ -684,6 +684,127 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
 @media (max-width:860px){.tl-in{height:28px;gap:8px}.tl-clip span{display:none}.tl-lab{display:none}.tl-tc{min-width:84px;font-size:11px}.tl-track{height:14px}}
 @media (max-width:640px){.slate{max-width:none;margin-top:0}.slate h1{padding:0 18px 14px;font-size:clamp(42px,12.6vw,60px)}.sl-top{padding:14px 18px 0}.sl-grid div{padding:10px 10px 12px 18px}.sl-grid dd{font-size:19px}.clap,.slate-b::before{height:34px}.slate-b::before{height:16px}main>section{scroll-margin-top:96px}}
 @media (prefers-reduced-motion:reduce){.clap{animation:none;transform:none}}
+
+/* ===== Showreel structure ===== */
+.slate .sl-name{color:#F7F4EE;margin:10px 0 0;padding:0 24px 18px;font-family:var(--serif);font-weight:500;font-size:clamp(46px,5.4vw,84px);line-height:1.02;letter-spacing:-.02em;border-bottom:1px solid rgba(242,237,227,.16)}
+.slate .sl-name span{display:block}
+.intro{display:none}
+.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:#0B0A08;padding:var(--g);cursor:pointer;transition:opacity .7s ease,visibility 0s .7s}
+.intro-on .intro .slate{width:min(560px,100%);margin:0;animation:slateIn .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.intro-on.intro-out .intro{opacity:0;visibility:hidden}
+.intro-on.intro-out .intro .slate{transform:translateY(-4vh) scale(.97)}
+.intro-on body{overflow:hidden}
+@keyframes slateIn{from{opacity:0;transform:translateY(3vh) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:640px){.slate .sl-name{padding:0 18px 14px;font-size:clamp(40px,12vw,58px)}}
+
+.sr-hero{position:relative;height:calc(100svh - var(--navh,146px));min-height:540px;max-height:1100px;background:#0B0A08;color:#F2EDE3;overflow:hidden;isolation:isolate}
+.sr-wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:100%;gap:3px;background:#0B0A08}
+.sr-col{position:relative;height:100%;overflow:hidden;background:#15120E;cursor:pointer}
+.sr-col video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 6s linear;will-change:opacity}
+.sr-col video.on{opacity:1;transform:scale(1)}
+.sr-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(11,10,8,.88) 0%,rgba(11,10,8,.5) 34%,rgba(11,10,8,.08) 62%,rgba(11,10,8,.35) 100%)}
+.sr-bars{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sr-bars i{position:absolute;left:0;right:0;height:50.5%;background:#0B0A08;transform-origin:top;animation:barOpen 1.5s .25s cubic-bezier(.7,0,.2,1) both}
+.sr-bars i:last-child{bottom:0;transform-origin:bottom}
+@keyframes barOpen{from{transform:scaleY(1)}to{transform:scaleY(.09)}}
+.sr-hud{position:absolute;z-index:3;top:calc(4.6% + 14px);left:var(--g);right:var(--g);display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:rgba(242,237,227,.78);pointer-events:none}
+.sr-hud .rec{display:flex;align-items:center;gap:8px}
+.sr-hud .dot{width:7px;height:7px;border-radius:50%;background:#C9AE7E;animation:recBlink 1.6s steps(2,start) infinite}
+@keyframes recBlink{to{visibility:hidden}}
+.sr-body{position:absolute;z-index:3;left:0;right:0;bottom:calc(4.6% + clamp(28px,5vw,64px));pointer-events:none}
+.sr-body a,.sr-body button{pointer-events:auto}
+.sr-k{margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C9AE7E}
+.sr-body h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,10.4vw,176px);line-height:.92;letter-spacing:-.035em;color:#F7F4EE}
+.sr-body h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+.sr-body h1 span:last-child{padding-left:.9em}
+.sr-role{margin:clamp(20px,2.4vw,30px) 0 0;max-width:44ch;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:rgba(242,237,227,.74)}
+.sr-role b{color:#F7F4EE;font-weight:600}
+.sr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,2.8vw,34px)}
+.sr-cta .btn{border-color:rgba(242,237,227,.5);color:#F7F4EE;background:transparent}
+.sr-cta .btn.primary{background:#F7F4EE;border-color:#F7F4EE;color:#17140F}
+.sr-cta .btn.primary:hover{background:#C9AE7E;border-color:#C9AE7E;color:#17140F}
+.sr-cta .btn.ghost:hover{border-color:#C9AE7E;color:#C9AE7E}
+.sr-down{position:absolute;z-index:3;right:var(--g);bottom:calc(4.6% + clamp(28px,5vw,64px));width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(242,237,227,.4);border-radius:50%;color:#F7F4EE;transition:border-color .3s,transform .5s var(--ease)}
+.sr-down svg{width:20px;height:20px}
+.sr-down:hover{border-color:#C9AE7E;transform:translateY(4px)}
+.sr-k,.sr-body h1 span>*,.sr-role,.sr-cta,.sr-hud,.sr-down{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.sr-body h1 span{animation:none}
+.sr-body h1{animation:rise 1.2s .55s cubic-bezier(.2,.8,.2,1) both}
+.sr-k{animation-delay:.45s}.sr-role{animation-delay:.75s}.sr-cta{animation-delay:.9s}.sr-hud,.sr-down{animation-delay:1.1s}
+.had-intro .sr-bars i{animation-delay:2.15s}
+.had-intro .sr-k{animation-delay:2.35s}.had-intro .sr-body h1{animation-delay:2.45s}.had-intro .sr-role{animation-delay:2.65s}.had-intro .sr-cta{animation-delay:2.8s}.had-intro .sr-hud,.had-intro .sr-down{animation-delay:3s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){.sr-wall{grid-template-columns:repeat(2,1fr)}.sr-col:nth-child(3){display:none}}
+@media (max-width:640px){
+  .sr-hero{min-height:520px}
+  .sr-wall{grid-template-columns:1fr}.sr-col:nth-child(2){display:none}
+  .sr-body h1{font-size:clamp(50px,15.5vw,84px)}
+  .sr-body h1 span:last-child{padding-left:0}
+  .sr-down{display:none}
+  .sr-cta .btn{flex:1 1 auto;justify-content:center}
+  .sr-shade{background:linear-gradient(to top,rgba(11,10,8,.92) 0%,rgba(11,10,8,.6) 42%,rgba(11,10,8,.1) 70%,rgba(11,10,8,.4) 100%)}
+}
+@media (prefers-reduced-motion:reduce){.sr-bars i,.sr-k,.sr-body h1,.sr-role,.sr-cta,.sr-hud,.sr-down,.intro .slate{animation:none!important}.sr-bars i{transform:scaleY(.09)}.sr-col video{transition:none;transform:none}}
+
+/* work as an index */
+#work .rail{overflow:visible;cursor:default;margin-top:clamp(28px,4vw,48px)}
+#work .track{counter-reset:w;width:auto;max-width:var(--max,1240px);margin:0 auto;transform:none!important}
+.reel:not([hidden]){counter-increment:w}
+@media (min-width:861px) and (hover:hover) and (pointer:fine){
+  #work .track{display:block;padding:0 var(--g)}
+  #work .reel{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:baseline;gap:24px;width:100%;padding:clamp(18px,2vw,28px) 0;border-top:1px solid var(--line);transition:opacity .45s ease}
+  #work .reel:last-child{border-bottom:1px solid var(--line)}
+  #work .reel[hidden]{display:none}
+  #work .reel::before{content:counter(w,decimal-leading-zero);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+  #work .rl-media{display:none}
+  #work .rl-cap{display:contents}
+  #work .rl-cap b{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,78px);line-height:1;letter-spacing:-.03em;transition:transform .6s var(--ease),color .3s}
+  #work .rl-cap small{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  #work .track:hover .reel{opacity:.28}
+  #work .track:hover .reel:hover,#work .reel:focus-visible{opacity:1}
+  #work .reel:hover .rl-cap b,#work .reel:focus-visible .rl-cap b{transform:translateX(18px);color:var(--gold)}
+  #work .reel:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+}
+@media not all and (min-width:861px) and (hover:hover) and (pointer:fine){
+  #work .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:0 var(--g);align-items:start}
+  #work .reel{width:auto;gap:10px}
+  #work .reel[data-ar="w"]{grid-column:1/-1}
+  #work .rl-media{height:auto;width:100%;aspect-ratio:9/16;border-radius:6px}
+  #work .reel[data-ar="w"] .rl-media{width:100%;aspect-ratio:var(--ar)}
+  #work .reel[data-ar="w"] .rl-cap{max-width:none}
+  #work .rl-cap b{font-family:var(--serif);font-weight:500;font-size:clamp(19px,2.6vw,24px);line-height:1.15;letter-spacing:-.01em}
+  #work .rl-cap small{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  #work .rl-cap::before{content:counter(w,decimal-leading-zero);display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+  #work .rl-quote{display:none}
+  #work .reel:hover .rl-media{transform:none}
+}
+@media (min-width:640px) and (max-width:860px){#work .track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wprev{position:fixed;left:0;top:0;z-index:30;width:clamp(220px,18vw,290px);aspect-ratio:9/16;pointer-events:none;opacity:0;transition:opacity .35s ease,width .4s var(--ease),aspect-ratio .4s}
+.wprev.wide{width:clamp(360px,30vw,480px);aspect-ratio:16/9}
+.wprev video{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px;background:#15120E;transform:scale(.9);transition:transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(20,15,8,.45)}
+.wprev.on{opacity:1}.wprev.on video{transform:none}
+@media not all and (min-width:861px) and (hover:hover) and (pointer:fine){.wprev{display:none}}
+
+/* cinema band */
+.band{position:relative;display:block;width:100%;aspect-ratio:2.39/1;max-height:88vh;background:#0B0A08;overflow:hidden;cursor:pointer;margin-top:clamp(64px,8vw,120px)}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,8,.6),transparent 30%);pointer-events:none}
+.band-cap{position:absolute;z-index:1;left:var(--g);right:var(--g);bottom:clamp(16px,2.4vw,30px);display:flex;justify-content:space-between;gap:16px;color:#F2EDE3;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.band:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+@media (max-width:640px){.band{aspect-ratio:auto;height:62vw;min-height:230px}}
+
+/* client words */
+#words .words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,96px);margin-top:clamp(32px,4vw,56px)}
+#words figure{margin:0;padding-top:28px;border-top:1px solid var(--line)}
+#words blockquote{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.9vw,42px);line-height:1.22;letter-spacing:-.015em;text-indent:-.42em}
+#words figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 20px;margin-top:24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+#words figcaption b{font-weight:700}
+#words figcaption button{padding:0;border:0;background:none;font:inherit;color:var(--gold);letter-spacing:inherit;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-width:760px){#words .words{grid-template-columns:1fr}}
+
+/* contact clock */
+.contact .clock{margin:0 0 22px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--band-muted)}
+.contact .clock time{color:#C9AE7E;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -739,14 +860,12 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
   <a class="btn brief-link" href="brief.html"><span class="l-el">Φτιάξτε πακέτο</span><span class="l-en">Your package</span></a>
 </div>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="slate in d1">
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="slate">
         <div class="clap" aria-hidden="true"></div>
         <div class="slate-b">
           <div class="sl-top"><span class="sl-k"><span class="l-el">ΠΑΡΑΓΩΓΗ</span><span class="l-en">PRODUCTION</span></span><span class="sl-k">25 FPS</span></div>
-          <h1 class="sl-name" data-i="name"><span>Γιώργος</span><span>Γκαραρίζος</span></h1>
+          <p class="sl-name"><span>Γιώργος</span><span>Γκαραρίζος</span></p>
           <dl class="sl-grid">
             <div><dt><span class="l-el">ΣΚΗΝΗ</span><span class="l-en">SCENE</span></dt><dd><span class="l-el">Λάρισα</span><span class="l-en">Larissa</span></dd></div>
             <div><dt>TAKE</dt><dd id="slTake">01</dd></div>
@@ -754,33 +873,23 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
           </dl>
         </div>
       </div>
-      <p class="role in d2" data-i="role"><b>Βιντεογράφος στη Λάρισα.</b> Αναλαμβάνω ολόκληρη την παραγωγή, από το πρώτο πλάνο ως το τελικό αρχείο.</p>
-      <div class="cta in d3">
-        <a class="btn primary" href="#work" data-snd="tap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          <span class="l-el">Δείτε τις δουλειές</span><span class="l-en">See the work</span></a>
-        <a class="btn" href="mailto:gkararizosg@gmail.com" data-snd="tap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          <span data-i="sendEmail">Στείλτε email</span></a>
-        <span class="cta-links"><a class="btn txt brief-link" href="brief.html" data-snd="tap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
-          <span class="l-el">Φτιάξτε πακέτο</span><span class="l-en">Build a package</span></a><a class="btn txt" href="https://www.instagram.com/gararizosgeorge/" target="_blank" rel="noopener noreferrer" data-snd="tap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
-          Instagram</a></span>
-      </div>
-    </div>
-
-    <div class="stage in d4" id="stage" aria-hidden="true">
-      <div class="frame" id="frame">
-        <div class="hv" id="hv"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video></div>
-        <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
-        <span class="focus"></span>
-        <div class="hud"><span class="rec"><span class="dot"></span>REC</span><span id="tc">00:00:00:00</span></div>
-        <div class="ratio swap"><span id="ratio">2.39:1</span><small id="use"></small></div>
-      </div>
-      <span class="caption" data-i="caption">Ένα γύρισμα, κάθε format.</span>
+</div>
+<script>(function(){var d=document.documentElement,s=false;try{s=sessionStorage.getItem('gg-intro')}catch(e){}if(!s&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-on','had-intro');try{sessionStorage.setItem('gg-intro','1')}catch(e){}}})();</script>
+<header class="sr-hero" id="top">
+  <div class="sr-wall" id="sr" aria-hidden="true"><div class="sr-col"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video></div><div class="sr-col"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video></div><div class="sr-col"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video></div></div>
+  <div class="sr-shade" aria-hidden="true"></div>
+  <div class="sr-bars" aria-hidden="true"><i></i><i></i></div>
+  <div class="sr-hud" aria-hidden="true"><span class="rec"><span class="dot"></span>REC</span><span id="tc">00:00:00:00</span></div>
+  <div class="sr-body wrap">
+    <p class="sr-k"><span class="l-el">Βιντεογράφος · Λάρισα</span><span class="l-en">Videographer · Larissa</span></p>
+    <h1 data-i="name"><span>Γιώργος</span><span>Γκαραρίζος</span></h1>
+    <p class="sr-role" data-i="role"><b>Βιντεογράφος στη Λάρισα.</b> Αναλαμβάνω ολόκληρη την παραγωγή, από το πρώτο πλάνο ως το τελικό αρχείο.</p>
+    <div class="sr-cta">
+      <a class="btn primary" href="#work" data-snd="tap"><span class="l-el">Δείτε τις δουλειές</span><span class="l-en">See the work</span></a>
+      <a class="btn ghost" href="mailto:gkararizosg@gmail.com" data-snd="tap"><span data-i="sendEmail">Στείλτε email</span></a>
     </div>
   </div>
+  <a class="sr-down" href="#work" aria-label="Δουλειές"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
 </header>
 
 <main>
@@ -837,6 +946,7 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
 <span class="rl-cap"><b><span class="l-el">Makeup από την αρχή ως το τέλος</span><span class="l-en">Makeup, start to finish</span></b><small>Beauty · 1:06</small></span></button>
   </div></div>
 </section>
+<div class="wprev" id="wprev" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video></div>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Video" hidden>
   <div class="vfeed" id="vfeed"></div>
   <div class="vtop"><span class="vcount" id="vcount"></span><span class="vbtns">
@@ -856,6 +966,21 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
   <div class="vtoast" id="vtoast" role="status" aria-live="polite"></div>
   <div class="vnav"><button class="vbtn" type="button" id="vprev" aria-label="Προηγούμενο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button class="vbtn" type="button" id="vnext" aria-label="Επόμενο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 </div>
+<div class="band" id="band" role="button" tabindex="0" aria-label="Σπηλιά · Χειμώνας">
+  <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+  <div class="band-cap" aria-hidden="true"><span><span class="l-el">Σπηλιά · Χειμώνας</span><span class="l-en">Spilia · Winter</span></span><span>2.39:1 · 00:00:46:00</span></div>
+</div>
+<section id="words">
+  <div class="wrap">
+    <h2><span class="l-el">Τι είπαν οι πελάτες</span><span class="l-en">What clients said</span></h2>
+    <div class="words">
+      <figure class="rv"><blockquote><span class="l-el">«Τέλειο τέλειο Γιώργο! Πάρα πάρα πολύ ωραίο. Έχεις μεγάλο ταλέντο!»</span><span class="l-en">“Perfect, perfect Giorgos! Really, really beautiful. You have great talent!”</span></blockquote>
+        <figcaption><b>Petit Amour</b><button type="button" data-open="petit"><span class="l-el">Δείτε το βίντεο</span><span class="l-en">Watch the video</span> →</button></figcaption></figure>
+      <figure class="rv"><blockquote><span class="l-el">«Πολύ ωραίο είναι, μπράβο σου για την δουλειά σου!!!»</span><span class="l-en">“Really beautiful, well done on your work!!!”</span></blockquote>
+        <figcaption><b>STOĀ</b><button type="button" data-open="stoa"><span class="l-el">Δείτε το βίντεο</span><span class="l-en">Watch the video</span> →</button></figcaption></figure>
+    </div>
+  </div>
+</section>
 <section id="fields">
   <div class="wrap split">
     <div class="sticky">
@@ -992,6 +1117,7 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
 
 <section class="contact" id="contact">
   <div class="wrap">
+    <p class="clock"><span class="l-el">Λάρισα</span><span class="l-en">Larissa</span> · <time id="clk">--:--</time></p>
     <h2 data-i="cTitle">Πείτε μου τι θέλετε να γυρίσουμε.</h2>
     <p class="lead" data-i="cLead">Δύο γραμμές αρκούν για αρχή: τι χρειάζεστε και πότε. Τα υπόλοιπα τα βρίσκουμε μαζί.</p>
     <a class="mail" href="mailto:gkararizosg@gmail.com" data-snd="tap">gkararizosg@gmail.com</a>
@@ -1450,7 +1576,7 @@ window.GG = (function(){
     langBtn.setAttribute('aria-label', d.langLabel);
     themeBtn.setAttribute('aria-label', d.themeLabel);
     soundBtn.setAttribute('aria-label', d.soundLabel);
-    document.getElementById('use').textContent = d.fmt[i];
+    if (document.getElementById('use')) document.getElementById('use').textContent = d.fmt[i];
     renderPricing();
     syncLinks();
   }
@@ -1498,9 +1624,8 @@ window.GG = (function(){
       frame.dispatchEvent(new CustomEvent('fmt', {detail: {now: formats[i].r, next: formats[(i + 1) % formats.length].r}}));
     }, 420 + 1000);
   }
-  ratio.textContent = formats[0].r; use.textContent = T[lang].fmt[0]; fit();
-  addEventListener('resize', fit);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (frame) { ratio.textContent = formats[0].r; use.textContent = T[lang].fmt[0]; fit(); addEventListener('resize', fit); }
+  if (frame && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setInterval(() => { if (!document.hidden) { i = (i + 1) % formats.length; show(); } }, 5600);
   }
 
@@ -1590,6 +1715,7 @@ window.GG = (function(){
   /* previews play only while visible */
   const pio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target.querySelector('video'), card = e.target;
+    if (!v.offsetParent){ card._in = false; return; }
     card._in = e.isIntersecting;
     if (e.isIntersecting) card.classList.add('seen');
     if (e.isIntersecting && auto){
@@ -1610,7 +1736,7 @@ window.GG = (function(){
     const vis = originals.filter(c => !c.hidden);
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     setW = vis.reduce((w, c) => w + c.offsetWidth + gap, 0);
-    if (!(FINE && !RM) || setW < rail.clientWidth + 200) { setW = 0; return; }
+    setW = 0; return; /* the work list is an index now: no looping clones */
     vis.forEach(c => {
       const k = c.cloneNode(true); k.classList.add('clone'); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; k.classList.remove('playing');
       const v = k.querySelector('video'); v.removeAttribute('src'); v.classList.remove('on');
@@ -1619,7 +1745,7 @@ window.GG = (function(){
   }
 
   /* drift: on mouse screens the track moves with transform (GPU, sub-pixel smooth); touch screens keep native swiping */
-  const DRIFT = FINE && !RM;
+  const DRIFT = false;
   if (DRIFT) rail.classList.add('drift');
   let pos = 0, last = 0, hover = false, inView = false, dragging = false, nudge = 0;
   const SPEED = 30; /* px per second */
@@ -1884,7 +2010,71 @@ window.GG = (function(){
     /* first clip in the opening wide frame, then follow the format cycle */
     addEventListener('load', () => { started = true; swap('2.39:1'); setTimeout(() => prep('9:16'), 1200); });
   })();
-  addEventListener('load', () => { rebuild(); if (DRIFT) place(); requestAnimationFrame(frame);
+
+  /* showreel: three vertical reels, each changing clip in turn */
+  (function(){
+    const cols = [...document.querySelectorAll('.sr-col')].map((el, i) => ({el, v: [...el.querySelectorAll('video')], cur: 0, k: null, i}));
+    if (!cols.length) return;
+    const pool = ['stoa', 'pennyt', 'petit', 'tgs', 'lena', 'audiloop', 'penny', 'skin'].filter(k => originals.some(o => o.dataset.k === k));
+    let ptr = 0, heroIn = true;
+    const live = () => cols.filter(c => c.el.offsetParent);
+    const nextK = () => { const shown = cols.map(c => c.k); for (let n = 0; n < pool.length; n++){ const k = pool[ptr++ % pool.length]; if (!shown.includes(k)) return k; } return pool[ptr++ % pool.length]; };
+    function swap(c){
+      if (!auto || !heroIn || document.hidden || viewerOpen || !c.el.offsetParent) return;
+      const k = nextK(), nv = c.v[1 - c.cur], ov = c.v[c.cur];
+      previewURL(k).then(u => {
+        nv.src = u; nv.dataset.k = k;
+        const go = () => { try { nv.currentTime = Math.random() * Math.max(0, (nv.duration || 6) - 4.6); } catch(e){}
+          nv.play().then(() => { nv.classList.add('on'); ov.classList.remove('on'); c.cur = 1 - c.cur; c.k = k; setTimeout(() => ov.pause(), 1100); }).catch(() => {}); };
+        if (nv.readyState >= 1) go(); else nv.addEventListener('loadedmetadata', go, {once: true});
+      }).catch(() => {});
+    }
+    cols.forEach(c => c.el.addEventListener('click', () => { const card = originals.find(o => o.dataset.k === c.k); if (card) open(card); }));
+    document.getElementById('sr').removeAttribute('aria-hidden');
+    cols.forEach(c => { c.el.setAttribute('role', 'button'); c.el.tabIndex = -1; });
+    new IntersectionObserver(es => { heroIn = es[0].isIntersecting; cols.forEach(c => { const v = c.v[c.cur]; if (!v.src) return; if (heroIn && !viewerOpen) v.play().catch(() => {}); else v.pause(); }); }).observe(document.getElementById('top'));
+    const start = () => {
+      if (!auto){ /* reduced motion or data saver: still frames */ live().forEach((c, n) => { c.k = pool[n]; c.v[0].poster = 'work/' + pool[n] + '.jpg'; c.v[0].classList.add('on'); }); return; }
+      live().forEach((c, n) => setTimeout(() => swap(c), n * 380));
+      setInterval(() => { const L = live(); L.forEach((c, n) => setTimeout(() => swap(c), n * 1500)); }, 5200);
+    };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  })();
+
+  /* index: a preview follows the cursor over each title (mouse screens only) */
+  (function(){
+    const wp = document.getElementById('wprev'); if (!wp) return;
+    const pv = wp.querySelector('video'), wide = matchMedia('(min-width: 861px) and (hover: hover) and (pointer: fine)');
+    let tx = 0, ty = 0, x = 0, y = 0, on = false, run = false, curK = null;
+    const loop = () => { x += (tx - x) * .16; y += (ty - y) * .16; wp.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; if (on || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) requestAnimationFrame(loop); else run = false; };
+    track.addEventListener('mousemove', e => { if (!wide.matches) return; tx = e.clientX + 28; ty = e.clientY - wp.offsetHeight / 2; if (!run){ run = true; if (!on){ x = tx; y = ty; } requestAnimationFrame(loop); } });
+    track.addEventListener('mouseover', e => {
+      if (!wide.matches || RM) return;
+      const c = e.target.closest('.reel'); if (!c || c.dataset.k === curK) return;
+      curK = c.dataset.k; wp.classList.toggle('wide', c.dataset.ar === 'w'); on = true; wp.classList.add('on');
+      pv.poster = 'work/' + curK + '.jpg';
+      if (!save) previewURL(curK).then(u => { if (curK === c.dataset.k){ pv.src = u; pv.play().catch(() => {}); } }).catch(() => {});
+    });
+    track.addEventListener('mouseleave', () => { on = false; curK = null; wp.classList.remove('on'); setTimeout(() => { if (!on) pv.pause(); }, 400); });
+  })();
+
+  /* cinema band: the wide film, full width, plays when on screen */
+  (function(){
+    const band = document.getElementById('band'); if (!band) return;
+    const v = band.querySelector('video'), card = originals.find(o => o.dataset.k === 'spilia');
+    if (!card) return;
+    v.poster = 'work/spilia.jpg';
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting && auto && !viewerOpen){ if (!v._ctl) attach(v, 'spilia', +card.dataset.n, card.dataset.a === '1'); v.muted = true; v.play().catch(() => {}); }
+      else if (v.src) v.pause();
+    }, {rootMargin: '200px 0px'}).observe(band);
+    const go = () => open(card);
+    band.addEventListener('click', go); band.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  })();
+
+  /* client words open their video */
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { const c = originals.find(o => o.dataset.k === b.dataset.open); if (c) open(c); }));
+  addEventListener('load', () => { rebuild(); if (DRIFT){ place(); requestAnimationFrame(frame); }
     const m = location.hash.match(/^#v=(\w+)/); const c = m && originals.find(o => o.dataset.k === m[1]);
     if (c){ deep = true; open(c); }
   });
@@ -1930,9 +2120,23 @@ window.GG = (function(){
 })();
 </script>
 <script>
-/* the edit bay: slate details and a timeline that follows the page */
+/* the edit bay: slate intro, details, a timeline that follows the page, Larissa clock */
 (function(){
   const root = document.documentElement;
+  /* intro: the slate claps once, then lifts away; any tap or key skips it */
+  const intro = document.getElementById('intro');
+  if (intro){
+    if (root.classList.contains('intro-on')){
+      const end = () => { root.classList.add('intro-out'); setTimeout(() => { root.classList.remove('intro-on', 'intro-out'); intro.remove(); }, 750); };
+      const t = setTimeout(end, 1900);
+      const skip = () => { clearTimeout(t); end(); removeEventListener('keydown', skip); };
+      intro.addEventListener('click', skip); addEventListener('keydown', skip, {once: true});
+    } else intro.remove();
+  }
+  const navEl = document.getElementById('nav');
+  if (navEl){ const setH = () => root.style.setProperty('--navh', navEl.offsetHeight + 'px'); setH(); addEventListener('resize', setH); }
+  const clk = document.getElementById('clk');
+  if (clk){ const f = new Intl.DateTimeFormat('el-GR', {timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', hour12: false}); const tick = () => clk.textContent = f.format(new Date()); tick(); setInterval(tick, 15000); }
   /* slate: today's date and a take that goes up with every visit */
   const d = new Date(), p2 = n => String(n).padStart(2, '0');
   const sd = document.getElementById('slDate'); if (sd) sd.textContent = p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2);
@@ -1941,7 +2145,7 @@ window.GG = (function(){
   /* timeline */
   const track = document.getElementById('tlTrack'), ph = document.getElementById('tlPh'), tcEl = document.getElementById('tlTc');
   if (!track) return;
-  const LBL = {top:['Κλακέτα','Slate'], work:['Δουλειές','Work'], fields:['Υπηρεσίες','Services'], pricing:['Τιμές','Pricing'], terms:['Όροι','Terms'], process:['Διαδικασία','Process'], why:['Γιατί εγώ','Why me'], faq:['Ερωτήσεις','FAQ'], contact:['Επικοινωνία','Contact']};
+  const LBL = {words:['Πελάτες','Clients'], top:['Showreel','Showreel'], work:['Δουλειές','Work'], fields:['Υπηρεσίες','Services'], pricing:['Τιμές','Pricing'], terms:['Όροι','Terms'], process:['Διαδικασία','Process'], why:['Γιατί εγώ','Why me'], faq:['Ερωτήσεις','FAQ'], contact:['Επικοινωνία','Contact']};
   const MK = ['#C9AE7E','#4A8FE7','#3BB3C8','#59B55A','#E0B43E','#E0533E','#E06FA8','#9B6BE0','#8C8C8C'];
   const PX = 3; /* one frame of timecode for every 3 pixels scrolled, at 25 fps */
   const tc = f => { f = Math.max(0, Math.round(f)); return p2(Math.floor(f / 90000)) + ':' + p2(Math.floor(f / 1500) % 60) + ':' + p2(Math.floor(f / 25) % 60) + ':' + p2(f % 25); };
