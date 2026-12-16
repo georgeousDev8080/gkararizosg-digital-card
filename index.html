@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-e7+RI9hsKch/h8r4gSnI+Rt+/Yzx+JfksKMYnXHHYaA=' 'sha256-OD5YdEN7hzGic6IIsdnGN3KnR+eJmfYBOcwfp8RdIH4=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-auilP0BPVi5D/WlUNeQF5tclP1EikY5z7VPaeNGAzMA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-e7+RI9hsKch/h8r4gSnI+Rt+/Yzx+JfksKMYnXHHYaA=' 'sha256-0/XqNUiYoPeFgh3V0Ss+98awst+crLhdSaSLi1ncVlk=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-auilP0BPVi5D/WlUNeQF5tclP1EikY5z7VPaeNGAzMA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα | Videographer Larissa</title>
@@ -750,20 +750,47 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
 #work .rail{overflow:visible;cursor:default;margin-top:clamp(28px,4vw,48px)}
 #work .track{counter-reset:w;width:auto;max-width:var(--max,1240px);margin:0 auto;transform:none!important}
 .reel:not([hidden]){counter-increment:w}
+.mon{display:none}
 @media (min-width:861px) and (hover:hover) and (pointer:fine){
-  #work .track{display:block;padding:0 var(--g)}
-  #work .reel{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:baseline;gap:24px;width:100%;padding:clamp(18px,2vw,28px) 0;border-top:1px solid var(--line);transition:opacity .45s ease}
+  #work{overflow:visible}
+  #work .rail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,72px);align-items:start;max-width:1240px;margin-left:auto;margin-right:auto;padding:0 var(--g)}
+  #work .track{display:block;padding:0;margin:0;max-width:none}
+  #work .reel{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:baseline;gap:14px;width:100%;padding:14px 0 13px;border-top:1px solid var(--line);position:relative}
   #work .reel:last-child{border-bottom:1px solid var(--line)}
   #work .reel[hidden]{display:none}
-  #work .reel::before{content:counter(w,decimal-leading-zero);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+  #work .reel::before{content:counter(w,decimal-leading-zero);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .3s}
+  #work .reel::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
   #work .rl-media{display:none}
-  #work .rl-cap{display:contents}
-  #work .rl-cap b{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,78px);line-height:1;letter-spacing:-.03em;transition:transform .6s var(--ease),color .3s}
-  #work .rl-cap small{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-  #work .track:hover .reel{opacity:.28}
-  #work .track:hover .reel:hover,#work .reel:focus-visible{opacity:1}
-  #work .reel:hover .rl-cap b,#work .reel:focus-visible .rl-cap b{transform:translateX(18px);color:var(--gold)}
-  #work .reel:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  #work .rl-cap{display:block;min-width:0}
+  #work .rl-cap b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.7vw,26px);line-height:1.15;letter-spacing:-.015em;color:var(--muted);transition:color .3s,transform .5s var(--ease)}
+  [data-theme="dark"] .mon{background:#16140F;box-shadow:0 0 0 1px rgba(238,232,221,.08),0 40px 80px -40px rgba(0,0,0,.8)}
+  #work .rl-cap small{margin:5px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
+  #work .reel.act::before{color:var(--gold)}
+  #work .reel.act::after{transform:scaleX(1)}
+  #work .reel.act .rl-cap b{color:var(--ink)}
+  .mon:not(.vert) .mon-bg{opacity:0}
+  #work .reel:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .mon{display:block;position:sticky;top:calc(var(--navh,118px) + 28px);cursor:pointer;color:#F2EDE3;background:#0B0A08;padding:12px 12px 14px;border-radius:6px;box-shadow:0 40px 80px -40px rgba(20,15,8,.55)}
+  .mon-head,.mon-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:rgba(242,237,227,.62)}
+  .mon-head{padding:2px 4px 10px}
+  .mon-l{display:flex;align-items:center;gap:8px}
+  .mon-l .dot{width:7px;height:7px;border-radius:50%;background:#5c554b;transition:background .3s}
+  .mon.live .mon-l .dot{background:#E5322B}
+  .mon-screen{position:relative;aspect-ratio:4/3;max-height:calc(100vh - var(--navh,118px) - 190px);width:100%;overflow:hidden;background:#000;border-radius:2px;isolation:isolate}
+  .mon-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) saturate(1.1);opacity:.34;transform:translateZ(0)}
+  .mon-poster,.mon-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .mon-screen video{opacity:0;transition:opacity .5s ease}
+  .mon-screen video.on{opacity:1}
+  .mon-ratio{position:absolute;z-index:2;top:12px;right:14px;font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(242,237,227,.8)}
+  .mon-play{position:absolute;z-index:2;left:50%;bottom:18px;display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:rgba(11,10,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate(-50%,8px);transition:opacity .35s,transform .45s var(--ease)}
+  .mon-play svg{width:14px;height:14px}
+  .mon:hover .mon-play{opacity:1;transform:translate(-50%,0)}
+  .mon-bar{height:2px;margin:12px 4px 0;background:rgba(242,237,227,.14);overflow:hidden}
+  .mon-bar i{display:block;height:100%;background:#C9AE7E;transform:scaleX(0);transform-origin:left}
+  .mon-foot{padding:12px 4px 0;align-items:flex-end}
+  .mon-foot b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.01em;text-transform:none;color:#F7F4EE;line-height:1.15}
+  .mon-foot small{display:block;margin-top:5px;font-size:11px;letter-spacing:.14em;color:rgba(242,237,227,.55)}
+  .mon-tc{color:#F7F4EE;font-size:13px;letter-spacing:.1em}
 }
 @media not all and (min-width:861px) and (hover:hover) and (pointer:fine){
   #work .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:0 var(--g);align-items:start}
@@ -779,11 +806,6 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
   #work .reel:hover .rl-media{transform:none}
 }
 @media (min-width:640px) and (max-width:860px){#work .track{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.wprev{position:fixed;left:0;top:0;z-index:30;width:clamp(220px,18vw,290px);aspect-ratio:9/16;pointer-events:none;opacity:0;transition:opacity .35s ease,width .4s var(--ease),aspect-ratio .4s}
-.wprev.wide{width:clamp(360px,30vw,480px);aspect-ratio:16/9}
-.wprev video{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px;background:#15120E;transform:scale(.9);transition:transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(20,15,8,.45)}
-.wprev.on{opacity:1}.wprev.on video{transform:none}
-@media not all and (min-width:861px) and (hover:hover) and (pointer:fine){.wprev{display:none}}
 
 /* cinema band */
 .band{position:relative;display:block;width:100%;aspect-ratio:2.39/1;max-height:88vh;background:#0B0A08;overflow:hidden;cursor:pointer;margin-top:clamp(64px,8vw,120px)}
@@ -965,9 +987,20 @@ main>section,#top{scroll-margin-top:var(--navh,146px)}
 <span class="rl-media"><img src="work/penny.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b><span class="l-el">Makeup από την αρχή ως το τέλος</span><span class="l-en">Makeup, start to finish</span></b><small>Beauty · 1:06</small></span></button>
-  </div></div>
+  </div>
+  <div class="mon" id="mon" aria-hidden="true">
+    <div class="mon-head"><span class="mon-l"><i class="dot"></i>PROGRAM</span><span id="monNo">01 / 10</span></div>
+    <div class="mon-screen">
+      <img class="mon-bg" alt="" decoding="async"><img class="mon-poster" alt="" decoding="async">
+      <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video>
+      <span class="mon-ratio" id="monRatio"></span>
+      <span class="mon-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span class="l-el">Δείτε ολόκληρο, με ήχο</span><span class="l-en">Watch in full, with sound</span></span>
+    </div>
+    <div class="mon-bar"><i id="monProg"></i></div>
+    <div class="mon-foot"><div><b id="monTitle"></b><small id="monCat"></small></div><span class="mon-tc" id="monTc">00:00:00:00</span></div>
+  </div>
+  </div>
 </section>
-<div class="wprev" id="wprev" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video></div>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Video" hidden>
   <div class="vfeed" id="vfeed"></div>
   <div class="vtop"><span class="vcount" id="vcount"></span><span class="vbtns">
@@ -1821,6 +1854,7 @@ window.GG = (function(){
     const f = ch.dataset.f;
     originals.forEach(c => c.hidden = !(f === 'all' || c.dataset.cat === f));
     pos = 0; rail.scrollLeft = 0; rebuild(); if (DRIFT) place();
+    track.dispatchEvent(new Event('wf'));
   }));
 
   /* viewer */
@@ -1937,7 +1971,7 @@ window.GG = (function(){
     let start = list.findIndex(c => c.dataset.k === k); if (start < 0){ list = originals.slice(); start = list.findIndex(c => c.dataset.k === k); }
     feed.innerHTML = ''; list.forEach(c => feed.appendChild(slide(c)));
     opener = card.classList.contains('clone') ? originals.find(c => c.dataset.k === k) : card;
-    viewer.hidden = false; viewerOpen = true; muted = false; vmute.classList.remove('muted');
+    viewer.hidden = false; viewerOpen = true; dispatchEvent(new CustomEvent('gg-viewer', {detail: true})); muted = false; vmute.classList.remove('muted');
     document.documentElement.style.overflow = 'hidden';
     track.querySelectorAll('video').forEach(v => v.pause());
     vmute.setAttribute('aria-label', isEn() ? 'Sound' : 'Ήχος');
@@ -1955,7 +1989,7 @@ window.GG = (function(){
     if (!viewerOpen) return;
     viewerOpen = false; vio && vio.disconnect();
     feed.querySelectorAll('video').forEach(v => { v.pause(); detach(v); });
-    feed.innerHTML = ''; viewer.hidden = true;
+    feed.innerHTML = ''; viewer.hidden = true; setTimeout(() => dispatchEvent(new CustomEvent('gg-viewer', {detail: false})), 0);
     document.documentElement.style.overflow = '';
     closeSheet();
     if (pushed && !fromPop){ pushed = false; history.back(); } else if (/^#v=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); pushed = false;
@@ -2062,21 +2096,59 @@ window.GG = (function(){
     if (document.readyState === 'complete') start(); else addEventListener('load', start);
   })();
 
-  /* index: a preview follows the cursor over each title (mouse screens only) */
+  /* desktop: the list is the bin, the monitor plays whatever you point at */
   (function(){
-    const wp = document.getElementById('wprev'); if (!wp) return;
-    const pv = wp.querySelector('video'), wide = matchMedia('(min-width: 861px) and (hover: hover) and (pointer: fine)');
-    let tx = 0, ty = 0, x = 0, y = 0, on = false, run = false, curK = null;
-    const loop = () => { x += (tx - x) * .16; y += (ty - y) * .16; wp.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; if (on || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) requestAnimationFrame(loop); else run = false; };
-    track.addEventListener('mousemove', e => { if (!wide.matches) return; tx = e.clientX + 28; ty = e.clientY - wp.offsetHeight / 2; if (!run){ run = true; if (!on){ x = tx; y = ty; } requestAnimationFrame(loop); } });
-    track.addEventListener('mouseover', e => {
-      if (!wide.matches || RM) return;
-      const c = e.target.closest('.reel'); if (!c || c.dataset.k === curK) return;
-      curK = c.dataset.k; wp.classList.toggle('wide', c.dataset.ar === 'w'); on = true; wp.classList.add('on');
-      pv.poster = 'work/' + curK + '.jpg';
-      if (!save) previewURL(curK).then(u => { if (curK === c.dataset.k){ pv.src = u; pv.play().catch(() => {}); } }).catch(() => {});
-    });
-    track.addEventListener('mouseleave', () => { on = false; curK = null; wp.classList.remove('on'); setTimeout(() => { if (!on) pv.pause(); }, 400); });
+    const mon = document.getElementById('mon'); if (!mon) return;
+    const desk = matchMedia('(min-width: 861px) and (hover: hover) and (pointer: fine)');
+    const vids = [...mon.querySelectorAll('.mon-screen video')], bg = mon.querySelector('.mon-bg'), poster = mon.querySelector('.mon-poster');
+    const tEl = document.getElementById('monTitle'), cEl = document.getElementById('monCat'), rEl = document.getElementById('monRatio'), tcEl = document.getElementById('monTc'), prog = document.getElementById('monProg'), nEl = document.getElementById('monNo');
+    let cur = 0, act = null, want = null, timer = 0, inView = false, raf = 0, lastF = -1;
+    const p2 = n => String(n).padStart(2, '0');
+    const tc = t => { const f = Math.floor(t * 25); return '00:' + p2(Math.floor(f / 1500) % 60) + ':' + p2(Math.floor(f / 25) % 60) + ':' + p2(f % 25); };
+    function show(card){
+      if (!card || card === act) return;
+      act = card; const k = card.dataset.k;
+      originals.forEach(c => c.classList.toggle('act', c === card));
+      const vis = originals.filter(c => !c.hidden);
+      nEl.textContent = p2(vis.indexOf(card) + 1) + ' / ' + p2(vis.length);
+      tEl.innerHTML = card.querySelector('.rl-cap b').innerHTML;
+      cEl.innerHTML = card.querySelector('.rl-cap small').innerHTML;
+      rEl.textContent = card.dataset.ratio || '';
+      mon.classList.toggle('vert', card.dataset.ar !== 'w');
+      bg.src = poster.src = 'work/' + k + '.jpg';
+      mon.classList.remove('live');
+      if (!auto) return;
+      previewURL(k).then(u => {
+        if (act !== card) return;
+        const nv = vids[1 - cur], ov = vids[cur];
+        nv.src = u;
+        nv.play().then(() => { if (act !== card){ nv.pause(); return; } nv.classList.add('on'); ov.classList.remove('on'); cur = 1 - cur; mon.classList.add('live'); setTimeout(() => { if (!ov.classList.contains('on')) ov.pause(); }, 600); loop(); }).catch(() => {});
+      }).catch(() => {});
+    }
+    function loop(){
+      if (raf) return;
+      const step = () => {
+        const v = vids[cur];
+        if (!inView || !v.src || v.paused){ raf = 0; return; }
+        const f = Math.floor(v.currentTime * 25);
+        if (f !== lastF){ lastF = f; tcEl.textContent = tc(v.currentTime); if (v.duration) prog.style.transform = 'scaleX(' + (v.currentTime / v.duration).toFixed(4) + ')'; }
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }
+    const pick = card => { want = card; clearTimeout(timer); timer = setTimeout(() => show(want), act ? 110 : 0); };
+    track.addEventListener('mouseover', e => { if (!desk.matches) return; const c = e.target.closest('.reel'); if (c) pick(c); });
+    track.addEventListener('focusin', e => { if (!desk.matches) return; const c = e.target.closest('.reel'); if (c) pick(c); });
+    mon.addEventListener('click', () => { if (act) open(act); });
+    const first = () => originals.find(c => !c.hidden);
+    track.addEventListener('wf', () => { act = null; show(first()); });
+    new IntersectionObserver(es => {
+      inView = es[0].isIntersecting;
+      const v = vids[cur];
+      if (inView && desk.matches){ if (!act) show(first()); else if (v.src && auto && !viewerOpen){ v.play().catch(() => {}); loop(); } }
+      else vids.forEach(x => x.pause());
+    }, {threshold: .15}).observe(mon);
+    addEventListener('gg-viewer', e => { if (e.detail) vids.forEach(x => x.pause()); else if (inView && desk.matches && auto && vids[cur].src){ vids[cur].play().catch(() => {}); loop(); } });
   })();
 
   /* cinema band: the wide film, full width, plays when on screen */
