@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-rcoZV8BREttWA/OMqPRgpcAKQb5BPtHFWahyZWyIDmM=' 'sha256-NZi2p/IV/2MG7d6fgX3jZnmgBpW8LARZf8r/FgPTwRw=' 'sha256-LrGjofv9opcdrVAq+XqK6gNZO4PJsRDQWjw5pSYnEkU=' 'sha256-bPDx9YkYGUatrGdt/YYPdPL6AtrLO6CJHM5iNGXAqHc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ySFSxLh3Phlb9u4up6iGIbM9uWh9XVUfb7brC7FNLCw=' 'sha256-OaCTgd+3t/Y1wcZ+vHQgJizkwICJsxsziQRrzOA+q5g=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-rcoZV8BREttWA/OMqPRgpcAKQb5BPtHFWahyZWyIDmM=' 'sha256-NZi2p/IV/2MG7d6fgX3jZnmgBpW8LARZf8r/FgPTwRw=' 'sha256-3vrWGQma9gb8Thha57O9SZhCfzvzqvzc2YhF3/QdglE=' 'sha256-bPDx9YkYGUatrGdt/YYPdPL6AtrLO6CJHM5iNGXAqHc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Γιώργος Γκαραρίζος · Βιντεογράφος στη Λάρισα | Videographer Larissa</title>
@@ -877,6 +877,13 @@ main>section,#top{scroll-margin-top:var(--navh,146px)}
   #work .reel,#work .reel:hover .rl-media,#work .reel:active .rl-media{transform:none}
   #work .reel{-webkit-tap-highlight-color:transparent}
 }
+
+/* mobile menu: fits every phone, header stays put while it is open */
+html.menu-open nav{position:fixed;top:0;left:0;right:0}
+html.menu-open nav .tl{display:none}
+.mnav{padding-top:calc(88px + env(safe-area-inset-top));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mnav a.ml{min-height:54px;padding:10px 0;font-size:clamp(26px,7.4vw,34px)}
+@media (max-height:640px){.mnav a.ml{min-height:46px;padding:6px 0;font-size:26px}.mnav .mfoot{padding-top:20px}}
 </style>
 </head>
 <body>
@@ -2189,17 +2196,42 @@ window.GG = (function(){
 (function(){
   const btn = document.getElementById('menuBtn'), menu = document.getElementById('mnav'), bar = document.getElementById('mbar'), root = document.documentElement;
   if (!btn || !menu) return;
-  let last = null;
+  let last = null, lockY = 0;
+  const body = document.body;
+  /* lock the page behind the menu in a way iPhones respect too */
+  function lock(on){
+    if (on){
+      lockY = scrollY;
+      Object.assign(body.style, {position: 'fixed', top: -lockY + 'px', left: '0', right: '0', width: '100%'});
+    } else if (body.style.position === 'fixed'){
+      Object.assign(body.style, {position: '', top: '', left: '', right: '', width: ''});
+      const sb = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; scrollTo(0, lockY); root.style.scrollBehavior = sb;
+    }
+  }
   function set(open){
+    if ((btn.getAttribute('aria-expanded') === 'true') === open) return;
     btn.setAttribute('aria-expanded', String(open));
     menu.classList.toggle('open', open); menu.setAttribute('aria-hidden', String(!open));
     root.classList.toggle('menu-open', open);
+    lock(open);
     if (open){ last = document.activeElement; const a = menu.querySelector('a'); if (a) setTimeout(() => a.focus({preventScroll: true}), 250); }
     else if (last && last.focus) last.focus({preventScroll: true});
     if (bar) bar.classList.toggle('hide', open);
   }
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  /* a link in the menu: close it first, then glide to the section ourselves */
+  menu.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#'){ set(false); return; }
+    const t = document.getElementById(h.slice(1)); if (!t) return;
+    e.preventDefault(); set(false);
+    requestAnimationFrame(() => {
+      const nh = (document.getElementById('nav') || {offsetHeight: 0}).offsetHeight;
+      scrollTo({top: Math.max(0, t.getBoundingClientRect().top + scrollY - nh), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      try { history.replaceState(null, '', h); } catch(err){}
+    });
+  });
   addEventListener('keydown', e => {
     if (btn.getAttribute('aria-expanded') !== 'true') return;
     if (e.key === 'Escape'){ e.preventDefault(); set(false); btn.focus(); }
