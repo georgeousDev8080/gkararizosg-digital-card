@@ -2,7 +2,7 @@
 <html lang="el" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KuifsPhSwLFrMAg76bhSaV9/aqbFEzmCj2kkN2GosJU=' 'sha256-0abjJSdfKWsHQfPB18t2T7kneJ3p1iIgKQqQ+S/C/tg=' 'sha256-gOvwCCoNZNh9s84L7ls81QMu8CdS0VqCl5ZV//L86K0=' 'sha256-Cynax7YN8HqRa8nQNd8Yr7HCrty5O7gFXrS3xBUr9hc=' 'sha256-BCb7rRs0bqcbRaBoClMUcVBO34Yi9jaJHQYtmjCzS+Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KuifsPhSwLFrMAg76bhSaV9/aqbFEzmCj2kkN2GosJU=' 'sha256-0abjJSdfKWsHQfPB18t2T7kneJ3p1iIgKQqQ+S/C/tg=' 'sha256-ZlSsCqXiigyTnvepr6CqDDFAdKkyLi94GJlRwt6Wzmo=' 'sha256-Cynax7YN8HqRa8nQNd8Yr7HCrty5O7gFXrS3xBUr9hc=' 'sha256-NHz/trXQVH4wuXc5HaAbytchyKpm7Vm6jZt0Pr1inOw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Τιμές βιντεογράφου στη Λάρισα · Φτιάξτε το πακέτο σας · Γιώργος Γκαραρίζος</title>
@@ -504,7 +504,7 @@ window.GG = (function(){
         [L('Γύρισμα που τελειώνει μετά τις 23:00', 'Shoot ending after 23:00'), L('Στην τιμή του γυρίσματος.', 'On the shoot price.'), pct(R.late)],
         [L('Υπέρβαση χρόνου την ημέρα του γυρίσματος', 'Overtime on the day'), L('Μόνο αν το επιτρέπει το πρόγραμμά μου. Η αναμονή ή καθυστέρηση από τη δική σας πλευρά μετράει ως χρόνος γυρίσματος. Γύρισμα πάνω από ' + R.shoot.max + ' ώρες γίνεται μόνο κατόπιν συνεννόησης.', 'Only if my schedule allows. Waiting or delays on your side count as shoot time. Shoots over ' + R.shoot.max + ' hours only by arrangement.'), e(R.overtime) + L(' / μισή ώρα', ' / half hour')]
       ]},
-      { t: L('Μοντάζ, ανά βίντεο', 'Editing, per video'), note: L('Περιλαμβάνονται: χρώμα, ήχος, μουσική με άδεια χρήσης από το Uppbeat και 1 γύρος διορθώσεων (2 για βίντεο παρουσίασης και μεγαλύτερα). Δεν περιλαμβάνονται υπότιτλοι.', 'Included: colour, sound, licensed music from Uppbeat and 1 round of edits (2 for presentation and longer videos). Subtitles are not included.'), rows: [
+      { t: L('Μοντάζ, ανά βίντεο', 'Editing, per video'), note: L('Περιλαμβάνονται: χρώμα, ήχος, royalty-free μουσική και 1 γύρος διορθώσεων (2 για βίντεο παρουσίασης και μεγαλύτερα). Δεν περιλαμβάνονται υπότιτλοι.', 'Included: colour, sound, royalty-free music and 1 round of edits (2 for presentation and longer videos). Subtitles are not included.'), rows: [
         [L('Story', 'Story'), L('Έως 15″, κάθετο.', 'Up to 15″, vertical.'), e(R.edit.story)],
         [L('Reel', 'Reel'), L('Έως 60″, κάθετο.', 'Up to 60″, vertical.'), e(R.edit.reel)],
         [L('Reel μεγαλύτερο', 'Longer Reel'), L('61–90″, κάθετο.', '61–90″, vertical.'), e(R.edit.reel90)],
@@ -984,7 +984,7 @@ window.GGE = function (ctx) {
     if (S.out) n.push(['', L('Τα διόδια, αν υπάρχουν, χρεώνονται όσο κοστίζουν.', 'Tolls, if any, are charged at cost.')]);
     const d = val('date');
     if (d && new Date(d + 'T12:00').getDay() === 0 && S.mode !== 'pkg' && !S.shoots[0].sun) n.push(['w', L('Η ημερομηνία σας είναι Κυριακή: ενεργοποιήστε «Κυριακή ή αργία» στο γύρισμα.', 'Your date is a Sunday: turn on “Sunday or holiday” for the shoot.')]);
-    n.push(['', L('Περιλαμβάνονται: μουσική με άδεια από το Uppbeat και 1 γύρος διορθώσεων ανά βίντεο (2 στα μεγαλύτερα). Δεν περιλαμβάνονται υπότιτλοι.', 'Included: licensed music from Uppbeat and 1 round of edits per video (2 on longer ones). Subtitles are not included.')]);
+    n.push(['', L('Περιλαμβάνονται: royalty-free μουσική και 1 γύρος διορθώσεων ανά βίντεο (2 στα μεγαλύτερα). Δεν περιλαμβάνονται υπότιτλοι.', 'Included: royalty-free music and 1 round of edits per video (2 on longer ones). Subtitles are not included.')]);
     n.push(['', REVLONG()]);
     return n;
   }
