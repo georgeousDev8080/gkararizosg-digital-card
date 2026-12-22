@@ -747,7 +747,7 @@ main>section h2::before{content:attr(data-tc);display:table;margin:0 0 20px;padd
 #work .track{counter-reset:w;width:auto;max-width:var(--max,1240px);margin:0 auto;transform:none!important}
 .reel:not([hidden]){counter-increment:w}
 @media not all and (min-width:861px) and (hover:hover) and (pointer:fine){
-  #work .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:0 var(--g);align-items:start}
+  #work .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:22px 12px;padding:0 var(--g);align-items:start}
   #work .reel{width:auto;gap:10px}
   #work .reel[data-ar="w"]{grid-column:1/-1}
   #work .rl-media{height:auto;width:100%;aspect-ratio:9/16;border-radius:6px}
@@ -976,7 +976,7 @@ html.menu-open nav .tl{display:none}
         <h2><span class="l-el">Δουλειές</span><span class="l-en">Work</span></h2>
         <p class="work-sub"><span class="l-el">Πρόσφατα βίντεο σε κάθε format. Πατήστε ένα για να το δείτε ολόκληρο, με ήχο.</span><span class="l-en">Recent videos in every format. Tap one to watch it in full, with sound.</span></p>
       </div>
-      <div class="chips" role="group" aria-label="Φίλτρο"><button class="chip" type="button" data-f="all" aria-pressed="true"><span class="l-el">Όλα</span><span class="l-en">All</span></button><button class="chip" type="button" data-f="beauty" aria-pressed="false">Beauty</button><button class="chip" type="button" data-f="food" aria-pressed="false"><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span></button><button class="chip" type="button" data-f="cars" aria-pressed="false"><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span></button><button class="chip" type="button" data-f="cine" aria-pressed="false">Cinematic</button></div>
+      <div class="chips" role="group" aria-label="Φίλτρο"><button class="chip" type="button" data-f="all" aria-pressed="true"><span class="l-el">Όλα</span><span class="l-en">All</span></button><button class="chip" type="button" data-f="beauty" aria-pressed="false">Beauty</button><button class="chip" type="button" data-f="food" aria-pressed="false"><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span></button><button class="chip" type="button" data-f="events" aria-pressed="false">Events</button><button class="chip" type="button" data-f="cars" aria-pressed="false"><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span></button><button class="chip" type="button" data-f="cine" aria-pressed="false">Cinematic</button></div>
     </div>
   </div>
   <div class="rail" id="rail"><div class="track" id="track">
@@ -984,6 +984,10 @@ html.menu-open nav .tl{display:none}
 <span class="rl-media"><img src="work/stoa.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-quote"><span class="q-av" aria-hidden="true">S</span><span class="q-b"><span class="q-n">STOĀ <i><span class="l-el">· μήνυμα πελάτη</span><span class="l-en">· client message</span></i></span><span class="q-t"><span class="l-el">«Πολύ ωραίο είναι, μπράβο σου για την δουλειά σου!!!»</span><span class="l-en">“Really beautiful, well done on your work!!!”</span></span></span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b>STOĀ · Brunch</b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 0:49</small></span></button>
+<button class="reel" type="button" data-k="techit" data-n="26" data-a="1" data-cat="events" data-ar="w" data-ratio="16:9" data-dur="0:47" data-snd="shutter">
+<span class="rl-media" style="--ar:1.7778"><img src="work/techit.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>16:9</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Tech It Serious · Στη σκηνή</span><span class="l-en">Tech It Serious · On stage</span></b><small>Events · 0:47</small></span></button>
 <button class="reel" type="button" data-k="mammas" data-n="12" data-a="1" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="0:41" data-snd="shutter">
 <span class="rl-media"><img src="work/mammas.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
@@ -992,18 +996,26 @@ html.menu-open nav .tl{display:none}
 <span class="rl-media"><img src="work/pennyt.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b>Makeup transition</b><small>Beauty · 0:30</small></span></button>
+<button class="reel" type="button" data-k="gameathlon" data-n="32" data-a="1" data-cat="events" data-ar="w" data-ratio="16:9" data-dur="0:45" data-snd="shutter">
+<span class="rl-media" style="--ar:1.7778"><img src="work/gameathlon.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>16:9</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Gameathlon La City 2026</span><span class="l-en">Gameathlon La City 2026</span></b><small>Events · 0:45</small></span></button>
 <button class="reel" type="button" data-k="petit" data-n="32" data-a="1" data-cat="food" data-ar="v" data-ratio="9:16" data-dur="2:27" data-snd="shutter">
 <span class="rl-media"><img src="work/petit.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-quote"><span class="q-av" aria-hidden="true">PA</span><span class="q-b"><span class="q-n">Petit Amour <i><span class="l-el">· μήνυμα πελάτη</span><span class="l-en">· client message</span></i></span><span class="q-t"><span class="l-el">«Τέλειο τέλειο Γιώργο! Πάρα πάρα πολύ ωραίο. Έχεις μεγάλο ταλέντο!»</span><span class="l-en">“Perfect, perfect Giorgos! Really, really beautiful. You have great talent!”</span></span></span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b><span class="l-el">Petit Amour · Χριστούγεννα</span><span class="l-en">Petit Amour · Christmas</span></b><small><span class="l-el">Εστίαση</span><span class="l-en">Food &amp; cafés</span> · 2:27</small></span></button>
-<button class="reel" type="button" data-k="spilia" data-n="13" data-a="1" data-cat="cine" data-ar="w" data-ratio="2.39:1" data-dur="0:46" data-snd="shutter">
-<span class="rl-media" style="--ar:2.39"><img src="work/spilia.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
-<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>2.39:1</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
-<span class="rl-cap"><b><span class="l-el">Σπηλιά · Χειμώνας</span><span class="l-en">Spilia · Winter</span></b><small>Cinematic · 0:46</small></span></button>
 <button class="reel" type="button" data-k="audiloop" data-n="6" data-a="1" data-cat="cars" data-ar="v" data-ratio="9:16" data-dur="0:12" data-snd="shutter">
 <span class="rl-media"><img src="work/audiloop.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
 <span class="rl-cap"><b>Audi A6 · Golden hour</b><small><span class="l-el">Αυτοκίνητα</span><span class="l-en">Cars</span> · 0:12</small></span></button>
+<button class="reel" type="button" data-k="sailor" data-n="21" data-a="1" data-cat="events" data-ar="w" data-ratio="16:9" data-dur="0:29" data-snd="shutter">
+<span class="rl-media" style="--ar:1.7778"><img src="work/sailor.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>16:9</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Sailor Moon · Cosplay by Angie V</span><span class="l-en">Sailor Moon · Cosplay by Angie V</span></b><small>Events · 0:29</small></span></button>
+<button class="reel" type="button" data-k="spilia" data-n="13" data-a="1" data-cat="cine" data-ar="w" data-ratio="2.39:1" data-dur="0:46" data-snd="shutter">
+<span class="rl-media" style="--ar:2.39"><img src="work/spilia.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
+<span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>2.39:1</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+<span class="rl-cap"><b><span class="l-el">Σπηλιά · Χειμώνας</span><span class="l-en">Spilia · Winter</span></b><small>Cinematic · 0:46</small></span></button>
 <button class="reel" type="button" data-k="tgs" data-n="5" data-a="1" data-cat="beauty" data-ar="v" data-ratio="9:16" data-dur="0:23" data-snd="shutter">
 <span class="rl-media"><img src="work/tgs.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload" aria-hidden="true"></video>
 <span class="rl-hud"><span class="rec"><span class="dot"></span>REC</span><span>9:16</span></span><span class="rl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
